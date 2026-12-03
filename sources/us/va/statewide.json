@@ -12,20 +12,30 @@
         "addresses": [
             {
                 "name": "state",
-                "data": "https://gismaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Address_Points/FeatureServer/0",
+                "data": "https://vginmaps.vdem.virginia.gov/download/BaseMapData/TXT/VirginiaSiteAddressPoint.txt.zip",
                 "website": "https://vgin.vdem.virginia.gov/datasets/virginia-address-points/about",
                 "license": {
-                    "text": "public domain",
+                    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "text": "CC0 1.0",
                     "attribution": false,
                     "share-alike": false
                 },
-                "protocol": "ESRI",
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
+                    "format": "csv",
+                    "file": "VirginiaSiteAddressPoint.txt",
+                    "encoding": "utf-8-sig",
+                    "lon": "LONG",
+                    "lat": "LAT",
                     "number": [
                         "PREADDRNUM",
                         "ADDRNUM",
                         "ADDRNUMSUF"
+                    ],
+                    "unit": [
+                        "UNITTYPE",
+                        "UNITID"
                     ],
                     "street": [
                         "STREET_PREMOD",
@@ -45,16 +55,18 @@
         "parcels": [
             {
                 "name": "state",
-                "data": "https://gismaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Parcels/FeatureServer/0",
+                "data": "https://vginmaps.vdem.virginia.gov/download/BaseMapData/SHP/VirginiaParcel.shp.zip",
                 "website": "https://vgin.vdem.virginia.gov/datasets/virginia-parcels/about",
                 "license": {
-                    "text": "public domain",
+                    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "text": "CC0 1.0",
                     "attribution": false,
                     "share-alike": false
                 },
-                "protocol": "ESRI",
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
+                    "format": "shapefile",
                     "pid": "PARCELID"
                 }
             }
@@ -62,16 +74,18 @@
         "buildings": [
             {
                 "name": "state",
-                "data": "https://gismaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Building_Footprints/FeatureServer/0",
+                "data": "https://vginmaps.vdem.virginia.gov/download/BaseMapData/SHP/VirginiaBuildingFootprint.shp.zip",
                 "website": "https://vgin.vdem.virginia.gov/datasets/virginia-building-footprints/about",
                 "license": {
-                    "text": "public domain",
+                    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "text": "CC0 1.0",
                     "attribution": false,
                     "share-alike": false
                 },
-                "protocol": "ESRI",
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson"
+                    "format": "shapefile"
                 }
             }
         ]
