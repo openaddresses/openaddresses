@@ -55,7 +55,7 @@
         "parcels": [
             {
                 "name": "state",
-                "data": "https://vginmaps.vdem.virginia.gov/download/BaseMapData/SHP/VirginiaParcel.shp.zip",
+                "data": "https://www.arcgis.com/sharing/rest/content/items/29627d7c051a47dc8ce71b4484531ab3/data",
                 "website": "https://vgin.vdem.virginia.gov/datasets/virginia-parcels/about",
                 "license": {
                     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -66,7 +66,10 @@
                 "protocol": "http",
                 "compression": "zip",
                 "conform": {
-                    "format": "shapefile",
+                    "format": "gdb",
+                    "file": "Virginia_Parcel_Dataset_2026Q3.gdb",
+                    "layer": "VA_Parcels",
+                    "size": "large",
                     "pid": "PARCELID"
                 }
             }
@@ -74,7 +77,7 @@
         "buildings": [
             {
                 "name": "state",
-                "data": "https://vginmaps.vdem.virginia.gov/download/BaseMapData/SHP/VirginiaBuildingFootprint.shp.zip",
+                "data": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Building_Footprints/FeatureServer/0",
                 "website": "https://vgin.vdem.virginia.gov/datasets/virginia-building-footprints/about",
                 "license": {
                     "url": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -82,10 +85,10 @@
                     "attribution": false,
                     "share-alike": false
                 },
-                "protocol": "http",
-                "compression": "zip",
+                "protocol": "ESRI",
                 "conform": {
-                    "format": "shapefile"
+                    "format": "geojson",
+                    "size": "large"
                 }
             }
         ]
