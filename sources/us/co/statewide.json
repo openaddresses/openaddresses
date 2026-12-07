@@ -61,6 +61,166 @@
                     "pid": "parcel_id"
                 }
             }
+        ],
+        "centerlines": [
+            {
+                "name": "cotrex",
+                "data": "https://services5.arcgis.com/ttNGmDvKQA7oeDQ3/arcgis/rest/services/CPWAdminData/FeatureServer/15",
+                "website": "https://trails.colorado.gov",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=168fccb0583f42f1afe57de6c9ce846d",
+                    "text": "Product and property of Colorado Parks and Wildlife, provided as is without warranty",
+                    "attribution": true,
+                    "attribution name": "Colorado Parks and Wildlife",
+                    "share-alike": false
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "id": "GlobalID",
+                    "name": "name",
+                    "oneway": {
+                        "function": "map",
+                        "field": "oneway",
+                        "mapping": {
+                            "yes": "yes",
+                            "no": "no",
+                            "-1": "reverse"
+                        }
+                    },
+                    "classification": {
+                        "function": "map",
+                        "field": "type",
+                        "mapping": {
+                            "Road": "unclassified"
+                        }
+                    },
+                    "surface": {
+                        "function": "map",
+                        "field": "surface",
+                        "mapping": {
+                            "dirt": "unpaved",
+                            "track": "unpaved",
+                            "aggregate": "unpaved",
+                            "gravel": "unpaved",
+                            "compacted": "unpaved",
+                            "rocky": "unpaved",
+                            "snow": "unpaved",
+                            "paved": "paved",
+                            "pavedroad": "paved",
+                            "concrete": "paved",
+                            "asphalt": "paved"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "usfs_roads",
+                "data": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_RoadBasic_01/MapServer/0",
+                "website": "https://data-usfs.hub.arcgis.com",
+                "license": {
+                    "text": "Public Domain",
+                    "share-alike": false,
+                    "attribution name": "USDA Forest Service"
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "filter": "county LIKE 'CO - %'",
+                    "id": "globalid",
+                    "name": "name",
+                    "classification": {
+                        "function": "map",
+                        "field": "functional_class",
+                        "mapping": {
+                            "A - ARTERIAL": "tertiary"
+                        },
+                        "else": "unclassified"
+                    },
+                    "surface": {
+                        "function": "map",
+                        "field": "surface_type",
+                        "mapping": {
+                            "NAT - NATIVE MATERIAL": "unpaved",
+                            "IMP - IMPROVED NATIVE MATERIAL": "unpaved",
+                            "AGG - CRUSHED AGGREGATE OR GRAVEL": "unpaved",
+                            "AC - ASPHALT": "paved",
+                            "BST - BITUMINOUS SURFACE TREATMENT": "paved",
+                            "P - PAVED": "paved"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "usfs_trails",
+                "data": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TrailNFSPublish_01/MapServer/0",
+                "website": "https://data-usfs.hub.arcgis.com",
+                "license": {
+                    "text": "Public Domain",
+                    "share-alike": false,
+                    "attribution name": "USDA Forest Service"
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "filter": "admin_org LIKE '0204%' OR admin_org LIKE '0209%' OR admin_org LIKE '0210%' OR admin_org LIKE '0213%' OR admin_org LIKE '0215%' OR admin_org IN ('020601','020603','020604') OR (admin_org LIKE '0212%' AND admin_org <> '021207')",
+                    "id": "globalid",
+                    "name": "trail_name",
+                    "surface": {
+                        "function": "map",
+                        "field": "trail_surface",
+                        "mapping": {
+                            "NATIVE MATERIAL": "unpaved",
+                            "NAT - NATIVE MATERIAL": "unpaved",
+                            "SNOW": "unpaved",
+                            "IMPORTED COMPACTED MATERIAL": "unpaved",
+                            "IMPORTED LOOSE MATERIAL": "unpaved",
+                            "CRUSHED AGGREGATE OR GRAVEL": "unpaved",
+                            "CHUNK WOOD": "unpaved",
+                            "ASPHALT": "paved",
+                            "AC- ASPHALT": "paved",
+                            "CONCRETE": "paved"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "blm",
+                "data": "https://gis.blm.gov/coarcgis/rest/services/transportation/BLM_CO_GTLF/MapServer/1",
+                "website": "https://gbp-blm-egis.hub.arcgis.com",
+                "license": {
+                    "text": "Public Domain",
+                    "share-alike": false,
+                    "attribution name": "Bureau of Land Management"
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "id": "OBJECTID",
+                    "name": "ROUTE_PRMRY_NM",
+                    "classification": {
+                        "function": "map",
+                        "field": "PLAN_ASSET_CLASS",
+                        "mapping": {
+                            "Transportation System - Road": "unclassified",
+                            "Transportation System - Primitive Road": "unclassified"
+                        }
+                    },
+                    "surface": {
+                        "function": "map",
+                        "field": "OBSRVE_SRFCE_TYPE",
+                        "mapping": {
+                            "Natural": "unpaved",
+                            "Natural Improved": "unpaved",
+                            "Natural - Improved": "unpaved",
+                            "Aggregate": "unpaved",
+                            "Gravel/Aggregate": "unpaved",
+                            "Snow": "unpaved",
+                            "Solid Surface": "paved"
+                        }
+                    }
+                }
+            }
         ]
     }
 }
