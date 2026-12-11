@@ -1,0 +1,56 @@
+{
+    "schema": 2,
+    "coverage": {
+        "country": "ar"
+    },
+    "layers": {
+        "centerlines": [
+            {
+                "name": "georef",
+                "data": "https://apis.datos.gob.ar/georef/api/v2.0/cuadras.geojson",
+                "website": "https://datos.gob.ar/dataset/servicio-de-normalizacion-de-direcciones-y-unidades-territoriales-de-argentina",
+                "protocol": "http",
+                "conform": {
+                    "format": "geojson",
+                    "id": "id",
+                    "name": {
+                        "function": "regexp",
+                        "field": "calle",
+                        "pattern": "^.*?['\"]nombre['\"]\\s*:\\s*(?:'((?:\\\\.|[^'\\\\])*)'|\"((?:\\\\.|[^\"\\\\])*)\").*$|^.*$",
+                        "replace": "$1$2"
+                    },
+                    "addr_from_left": {
+                        "function": "regexp",
+                        "field": "altura",
+                        "pattern": "^.*?['\"]inicio['\"]\\s*:\\s*\\{[^}]*?['\"]izquierda['\"]\\s*:\\s*([1-9]\\d*)\\s*(?=[,}]).*$|^.*$",
+                        "replace": "$1"
+                    },
+                    "addr_from_right": {
+                        "function": "regexp",
+                        "field": "altura",
+                        "pattern": "^.*?['\"]inicio['\"]\\s*:\\s*\\{[^}]*?['\"]derecha['\"]\\s*:\\s*([1-9]\\d*)\\s*(?=[,}]).*$|^.*$",
+                        "replace": "$1"
+                    },
+                    "addr_to_left": {
+                        "function": "regexp",
+                        "field": "altura",
+                        "pattern": "^.*?['\"]fin['\"]\\s*:\\s*\\{[^}]*?['\"]izquierda['\"]\\s*:\\s*([1-9]\\d*)\\s*(?=[,}]).*$|^.*$",
+                        "replace": "$1"
+                    },
+                    "addr_to_right": {
+                        "function": "regexp",
+                        "field": "altura",
+                        "pattern": "^.*?['\"]fin['\"]\\s*:\\s*\\{[^}]*?['\"]derecha['\"]\\s*:\\s*([1-9]\\d*)\\s*(?=[,}]).*$|^.*$",
+                        "replace": "$1"
+                    }
+                },
+                "license": {
+                    "url": "https://www.argentina.gob.ar/georef/condiciones-de-uso-y-licencia",
+                    "text": "Creative Commons Attribution 4.0 International",
+                    "attribution": true,
+                    "attribution name": "Servicio Georef – argentina.gob.ar/georef"
+                }
+            }
+        ]
+    }
+}
