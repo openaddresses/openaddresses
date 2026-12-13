@@ -27,10 +27,27 @@
                 "conform": {
                     "format": "geojson",
                     "number": "house_numb",
-                    "street": [
-                        "street_nam",
-                        "street_suf"
-                    ],
+                    "street": {
+                        "function": "chain",
+                        "variable": "full_street",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": [
+                                    "prefix_dir",
+                                    "street_nam",
+                                    "street_suf"
+                                ],
+                                "format": "$1 $2 $3"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:full_street",
+                                "pattern": "^(?:0 )?(.*?)(?: 0)?$",
+                                "replace": "$1"
+                            }
+                        ]
+                    },
                     "unit": "UNIT",
                     "city": "MUNICIPALI",
                     "id": "PID"
@@ -41,6 +58,108 @@
                     "attribution name": "Dauphin County Information Technology, Dauphin County Tax Assessment",
                     "presumed": true,
                     "remarks": "https://data-dauphinco.opendata.arcgis.com/datasets/dauphinco::parcel-boundaries"
+                },
+                "test": {
+                    "enabled": true,
+                    "description": "street includes the prefix direction; the county's 0 placeholders are dropped",
+                    "acceptance-tests": [
+                        {
+                            "description": "a prefix direction is kept",
+                            "inputs": {
+                                "house_numb": "40",
+                                "prefix_dir": "E",
+                                "street_nam": "MAIN",
+                                "street_suf": "ST",
+                                "UNIT": "",
+                                "MUNICIPALI": "HUMMELSTOWN",
+                                "PID": "31-027-009"
+                            },
+                            "expected": {
+                                "number": "40",
+                                "street": "E MAIN ST"
+                            }
+                        },
+                        {
+                            "description": "a different prefix direction stays distinct",
+                            "inputs": {
+                                "house_numb": "40",
+                                "prefix_dir": "W",
+                                "street_nam": "MAIN",
+                                "street_suf": "ST",
+                                "UNIT": "",
+                                "MUNICIPALI": "HUMMELSTOWN",
+                                "PID": "31-026-003"
+                            },
+                            "expected": {
+                                "number": "40",
+                                "street": "W MAIN ST"
+                            }
+                        },
+                        {
+                            "description": "the 0 placeholder in street_suf is dropped",
+                            "inputs": {
+                                "house_numb": "4222",
+                                "prefix_dir": "0",
+                                "street_nam": "PROSPEROUS DR",
+                                "street_suf": "0",
+                                "UNIT": "",
+                                "MUNICIPALI": "LOWER PAXTON",
+                                "PID": "35-010-179"
+                            },
+                            "expected": {
+                                "number": "4222",
+                                "street": "PROSPEROUS DR"
+                            }
+                        },
+                        {
+                            "description": "the 0 placeholder in prefix_dir and street_suf is dropped",
+                            "inputs": {
+                                "house_numb": "6784",
+                                "prefix_dir": "0",
+                                "street_nam": "ROUTE 209",
+                                "street_suf": "0",
+                                "UNIT": "",
+                                "MUNICIPALI": "WICONISCO",
+                                "PID": "69-011-055"
+                            },
+                            "expected": {
+                                "number": "6784",
+                                "street": "ROUTE 209"
+                            }
+                        },
+                        {
+                            "description": "an empty prefix_dir adds nothing",
+                            "inputs": {
+                                "house_numb": "800",
+                                "prefix_dir": "",
+                                "street_nam": "PAXTON",
+                                "street_suf": "ST",
+                                "UNIT": "",
+                                "MUNICIPALI": "CITY OF HARRISBURG",
+                                "PID": "02-008-016"
+                            },
+                            "expected": {
+                                "number": "800",
+                                "street": "PAXTON ST"
+                            }
+                        },
+                        {
+                            "description": "a parcel with no address fields gives an empty street",
+                            "inputs": {
+                                "house_numb": "",
+                                "prefix_dir": "",
+                                "street_nam": "",
+                                "street_suf": "",
+                                "UNIT": "",
+                                "MUNICIPALI": "",
+                                "PID": ""
+                            },
+                            "expected": {
+                                "number": "",
+                                "street": ""
+                            }
+                        }
+                    ]
                 }
             }
         ],
