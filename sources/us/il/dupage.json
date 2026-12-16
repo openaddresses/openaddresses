@@ -17,16 +17,101 @@
                 "data": "https://gis.dupageco.org/arcgis/rest/services/ParcelSearch/DuPageAssessmentParcelViewer/MapServer/4",
                 "protocol": "ESRI",
                 "conform": {
-                    "number": "PROPSTNUM",
-                    "street": [
-                        "PROPSTDIR",
-                        "PROPSTNAME"
-                    ],
-                    "unit": "PROPAPT",
+                    "number": {
+                        "function": "regexp",
+                        "field": "PROPADDRL1",
+                        "pattern": "^(\\d+[NSEW]\\d+|\\d+(?:-\\d+|-?[A-Z])?)-?\\s"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "PROPADDRL1",
+                        "pattern": "^(?:(?:\\d+[NSEW]\\d+|\\d+(?:-\\d+|-?[A-Z])?)-?\\s+)?(.+?)(?:\\s+#.*)?$"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "PROPADDRL1",
+                        "pattern": "\\s#\\s*(.+)$"
+                    },
                     "city": "PROPCITY",
                     "region": "PROPSTATE",
                     "postcode": "PROPZIP",
                     "format": "geojson"
+                },
+                "test": {
+                    "enabled": true,
+                    "description": "house number, street and unit are parsed from PROPADDRL1; PROPSTNUM, PROPSTDIR and PROPAPT are empty upstream",
+                    "acceptance-tests": [
+                        {
+                            "description": "a plain house number",
+                            "inputs": {
+                                "PROPADDRL1": "916 S DELLES RD",
+                                "PROPCITY": "WHEATON           ",
+                                "PROPSTATE": "IL",
+                                "PROPZIP": "60189"
+                            },
+                            "expected": {
+                                "number": "916",
+                                "street": "S DELLES RD",
+                                "unit": ""
+                            }
+                        },
+                        {
+                            "description": "an Illinois grid house number is kept whole",
+                            "inputs": {
+                                "PROPADDRL1": "23W418 GREENBRIAR DR",
+                                "PROPCITY": "NAPERVILLE        ",
+                                "PROPSTATE": "IL",
+                                "PROPZIP": "60540"
+                            },
+                            "expected": {
+                                "number": "23W418",
+                                "street": "GREENBRIAR DR",
+                                "unit": ""
+                            }
+                        },
+                        {
+                            "description": "a unit after # is split from the street",
+                            "inputs": {
+                                "PROPADDRL1": "601 LAKE HINSDALE DR # 106F",
+                                "PROPCITY": "WILLOWBROOK       ",
+                                "PROPSTATE": "IL",
+                                "PROPZIP": "60527"
+                            },
+                            "expected": {
+                                "number": "601",
+                                "street": "LAKE HINSDALE DR",
+                                "unit": "106F"
+                            }
+                        },
+                        {
+                            "description": "a hyphenated house number range is kept whole",
+                            "inputs": {
+                                "PROPADDRL1": "19-31 W OGDEN AVE",
+                                "PROPCITY": "WESTMONT          ",
+                                "PROPSTATE": "IL",
+                                "PROPZIP": "60559"
+                            },
+                            "expected": {
+                                "number": "19-31",
+                                "street": "W OGDEN AVE",
+                                "unit": ""
+                            }
+                        },
+                        {
+                            "description": "a street-only parcel has no house number",
+                            "inputs": {
+                                "PROPADDRL1": "WICKFIELD CT",
+                                "PROPCITY": "NAPERVILLE        ",
+                                "PROPSTATE": "IL",
+                                "PROPZIP": "60563"
+                            },
+                            "expected": {
+                                "number": "",
+                                "street": "WICKFIELD CT",
+                                "unit": ""
+                            }
+                        }
+                    ]
                 }
             }
         ],
