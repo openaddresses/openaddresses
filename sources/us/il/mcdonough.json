@@ -17,7 +17,11 @@
                 "data": "https://gis.wiu.edu/arcgis/rest/services/mcdonough_highway/MapServer/0",
                 "protocol": "ESRI",
                 "conform": {
-                    "number": "NUMBER",
+                    "number": {
+                        "function": "regexp",
+                        "field": "Add_Number",
+                        "pattern": "^([1-9][0-9]*)"
+                    },
                     "street": [
                         "DIRECTIONA",
                         "NAME",
@@ -27,6 +31,44 @@
                     "city": "CITY",
                     "postcode": "ZIP",
                     "format": "geojson"
+                },
+                "test": {
+                    "enabled": true,
+                    "description": "number comes from Add_Number; the county's 0 placeholder is dropped",
+                    "acceptance-tests": [
+                        {
+                            "description": "a house number is read from Add_Number",
+                            "inputs": {
+                                "Add_Number": "15615",
+                                "DIRECTIONA": "N",
+                                "NAME": "1950TH",
+                                "SUFFIX": "RD",
+                                "APT_UNIT": "",
+                                "CITY": "BUSHNELL",
+                                "ZIP": "61422"
+                            },
+                            "expected": {
+                                "number": "15615",
+                                "street": "N 1950TH RD"
+                            }
+                        },
+                        {
+                            "description": "an Add_Number of 0 gives no number",
+                            "inputs": {
+                                "Add_Number": "0",
+                                "DIRECTIONA": "E",
+                                "NAME": "UNION",
+                                "SUFFIX": "ST",
+                                "APT_UNIT": "",
+                                "CITY": "PRAIRIE CITY",
+                                "ZIP": "61470"
+                            },
+                            "expected": {
+                                "number": "",
+                                "street": "E UNION ST"
+                            }
+                        }
+                    ]
                 }
             }
         ],
