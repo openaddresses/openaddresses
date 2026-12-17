@@ -10,31 +10,46 @@
     "layers": {
         "addresses": [
             {
-                "name": "country",
-                "data": "https://regis.chiayi.gov.tw/ArcGIS/rest/services/cyDoor/MapServer/0",
-                "protocol": "ESRI",
+                "name": "state",
+                "website": "https://data.gov.tw/dataset/179401",
+                "data": "https://data.openaddresses.io/cache/uploads/jeffdefacto/2026-12-17-h76u0/ChiayiCity_2026_12.zip",
+                "license": {
+                    "text": "CC BY 4.0",
+                    "url": "https://data.gov.tw/license",
+                    "attribution": true,
+                    "attribution name": "Chiayi City Government",
+                    "share-alike": false
+                },
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
+                    "format": "csv",
+                    "srs": "EPSG:3826",
                     "number": {
                         "function": "regexp",
-                        "field": "ADDR_NO",
+                        "field": "number",
                         "pattern": "^([0-9０-９]+號?)"
                     },
                     "unit": {
                         "function": "regexp",
-                        "field": "ADDR_NO",
+                        "field": "number",
                         "pattern": "^(?:[0-9０-９]+號?)(.*)"
                     },
                     "street": {
                         "function": "join",
                         "fields": [
-                            "STREET",
-                            "ALLEY",
-                            "ALLEY1"
+                            "street",
+                            "area",
+                            "lane",
+                            "alley"
                         ],
                         "separator": ""
                     },
-                    "district": "LI_CODE"
+                    "city": "village",
+                    "district": "town",
+                    "region": "county",
+                    "lat": "y_3826",
+                    "lon": "x_3826"
                 }
             }
         ]
