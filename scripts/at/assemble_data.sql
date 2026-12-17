@@ -4,6 +4,8 @@
 -- Unzip and load duckdb from directory
 
 LOAD spatial;
+-- DuckDB 2.0+ requires this to be set. The steps below rely on the CRS-defined axis order.
+SET geometry_always_xy = false;
 
 CREATE temp TABLE addresses AS FROM (
   SELECT
