@@ -12,43 +12,33 @@
         "addresses": [
             {
                 "name": "state",
-                "data": "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/ArcGIS/rest/services/Statewide_LBRS_Address_Points/FeatureServer/0",
-                "website": "https://geohio.maps.arcgis.com/home/item.html?id=c1991902e44941a0a2535e86d6e43021",
-                "protocol": "ESRI",
+                "data": "https://maps.ohio.gov/portal/sharing/rest/content/items/37575ee95f7041d782629130687d7323/data/Ohio_Statewide_LBRS_Address_Points.gdb.zip",
+                "website": "https://maps.ohio.gov/portal/home/item.html?id=37575ee95f7041d782629130687d7323",
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
-                    "number": "HOUSENUM",
-                    "street": [
-                        "ST_PREFIX",
-                        "ST_NAME",
-                        "ST_TYPE",
-                        "ST_SUFFIX"
+                    "format": "gdb",
+                    "layer": "Statewide_LBRS_Address_Points",
+                    "number": [
+                        "ADDR_NUM",
+                        "ADDNUM_SUF"
                     ],
-                    "unit": "UNITNUM",
+                    "street": [
+                        "STR_PRE",
+                        "STR_NAME",
+                        "STR_TYPE",
+                        "STR_SUFFIX"
+                    ],
+                    "unit": [
+                        "UNIT_TYPE",
+                        "UNIT_NUM"
+                    ],
                     "city": "USPS_CITY",
-                    "district": "COUNTY",
-                    "region": "STATE",
-                    "postcode": "ZIPCODE"
-                }
-            },
-            {
-                "name": "county-gis",
-                "data": "https://webgis.co.trumbull.oh.us/gisserver/rest/services/Maps/DDTI/MapServer/0",
-                "protocol": "ESRI",
-                "conform": {
-                    "format": "geojson",
-                    "number": "HOUSENUM",
-                    "street": [
-                        "ST_PREFIX",
-                        "ST_NAME",
-                        "ST_TYPE",
-                        "ST_SUFFIX"
-                    ],
-                    "unit": "UNITNUM",
-                    "city": "MUNI",
-                    "district": "COUNTY",
-                    "region": "STATE",
-                    "postcode": "ZIPCODE"
+                    "region": {
+                        "function": "constant",
+                        "value": "OH"
+                    },
+                    "postcode": "ZIP"
                 }
             }
         ],
