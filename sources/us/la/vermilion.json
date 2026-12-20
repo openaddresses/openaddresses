@@ -1,0 +1,44 @@
+{
+    "schema": 2,
+    "coverage": {
+        "US Census": {
+            "geoid": "22113",
+            "name": "Vermilion Parish",
+            "state": "Louisiana"
+        },
+        "country": "us",
+        "state": "la",
+        "county": "Vermilion"
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/fd4YUNfNg9nSjnfH/arcgis/rest/services/Vermilion_Parish_Address_Points/FeatureServer/6",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Vermilion Parish",
+                    "presumed": true,
+                    "remarks": "https://www.arcgis.com/home/item.html?id=1a109b23f0af4637b0197236f22d6ec8"
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "Name",
+                        "pattern": "^([1-9][0-9]*(?:-1/2|[- ][A-Z]\\b)?)"
+                    },
+                    "street": "STREET_NAME",
+                    "unit": {
+                        "function": "regexp",
+                        "field": "Name",
+                        "pattern": "^.*[-_ ](Lot|LOT|Apt|Cabin|Ste|Suite)[_ ]([A-Za-z0-9]+)$",
+                        "replace": "$1 $2"
+                    },
+                    "filter": "Name NOT LIKE '%Bridge%' AND Name NOT LIKE '%Parish%' AND Name NOT LIKE '%SBC%' AND Name NOT LIKE '%Picnic%'"
+                }
+            }
+        ]
+    }
+}
