@@ -20,7 +20,48 @@
                 "conform": {
                     "format": "geojson",
                     "number": "ADDNUM",
-                    "street": "STREET"
+                    "unit": {
+                        "function": "regexp",
+                        "field": "STREET",
+                        "pattern": "^\\d+(?: ?1/2|[/-] ?\\d+)?\\s+(\\d+(?:-\\d+)?|[A-D](?:[/-][A-D]| & [A-D])?(?: \\d+-\\d+)?)\\s+(?!E:)"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "STREET",
+                        "pattern": "^(?:\\d+(?: ?1/2|[/-] ?\\d+)?\\s+(?!E:))?(?:(?:\\d+(?:-\\d+)?|[A-D](?:[/-][A-D]| & [A-D])?(?: \\d+-\\d+)?)\\s+(?!E:))?(.*?)(?:\\s*\\bE:.*)?$",
+                        "replace": "$1"
+                    },
+                    "filter": "ADDNUM IS NOT NULL AND ADDNUM<>' ' AND STREET<>' '"
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Southeast Georgia Regional Commission (SGRC) Regional GIS",
+                    "presumed": true,
+                    "remarks": "https://www.sgrcmaps.com/"
+                }
+            },
+            {
+                "name": "parcels",
+                "data": "https://www.sgrcmaps.com/alma/rest/services/Pierce/ParcelInformation/MapServer/0",
+                "website": "https://www.sgrcmaps.com/",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "format",
+                        "fields": [
+                            "HOUSE_NO",
+                            "EXTENSION"
+                        ],
+                        "format": "$1$2"
+                    },
+                    "unit": "UNIT",
+                    "street": [
+                        "STDIRECT",
+                        "STREET_NAM",
+                        "STTYPE"
+                    ],
+                    "filter": "HOUSE_NO>0 AND STREET_NAM<>' '"
                 },
                 "license": {
                     "attribution": true,
