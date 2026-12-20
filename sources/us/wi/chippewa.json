@@ -18,19 +18,22 @@
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": "ADDR_NUMBER",
+                    "filter": "County IS NULL OR County = 'Chippewa County'",
+                    "number": [
+                        "add_number",
+                        "AddNum_Suf"
+                    ],
                     "street": [
-                        "PreDir",
-                        "PreType",
-                        "StreetName",
-                        "StreetType",
-                        "SufDir"
+                        "st_predir",
+                        "st_pretyp",
+                        "st_name",
+                        "st_postyp",
+                        "st_posdir"
                     ],
                     "unit": [
-                        "UnitType",
-                        "UnitNumber"
-                    ],
-                    "postcode": "Zip"
+                        "unittype",
+                        "unit"
+                    ]
                 }
             }
         ],
@@ -41,7 +44,14 @@
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "name": "FullStNm",
+                    "filter": "County_L IS NULL OR County_L = 'Chippewa County'",
+                    "name": [
+                        "St_PreDir",
+                        "St_PreTyp",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir"
+                    ],
                     "addr_from_left": "FromAddr_L",
                     "addr_to_left": "ToAddr_L",
                     "addr_from_right": "FromAddr_R",
@@ -50,19 +60,16 @@
                     "zip_right": "PostCode_R",
                     "classification": {
                         "function": "map",
-                        "field": "RoadClass",
+                        "field": "road_class",
                         "mapping": {
-                            "Primary": "primary",
-                            "Secondary": "secondary",
-                            "Major Arterial": "primary",
-                            "Minor Arterial": "secondary",
-                            "Collector": "tertiary",
-                            "Local": "residential",
-                            "Private": "service",
-                            "Recreation": "unclassified",
-                            "Other": "unclassified"
+                            "A": "primary",
+                            "B": "secondary",
+                            "C": "unclassified",
+                            "D": "residential",
+                            "E": "service",
+                            "F": "unclassified"
                         },
-                        "else": "residential"
+                        "else": "unclassified"
                     }
                 }
             }
