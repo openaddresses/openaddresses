@@ -1,0 +1,72 @@
+{
+    "schema": 2,
+    "coverage": {
+        "US Census": {
+            "geoid": "40",
+            "state": "Oklahoma"
+        },
+        "country": "us",
+        "state": "ok"
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "state",
+                "data": "https://okmaps.org/OGI/Downloads/address_point.zip",
+                "website": "https://okmaps.org/OGI/search.aspx",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Oklahoma 9-1-1 Management Authority / Oklahoma Office of Geographic Information",
+                    "presumed": true,
+                    "remarks": "https://okmaps.org/OGI/RestDataAccessItem.aspx?UUID=7e33d606-24bb-4ae0-b2ba-b567ddef8f2b"
+                },
+                "protocol": "http",
+                "compression": "zip",
+                "conform": {
+                    "format": "gdb",
+                    "layer": "ADDRESS_POINT",
+                    "number": {
+                        "function": "chain",
+                        "variable": "num",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": ["address", "addsuf"],
+                                "format": "$1 $2"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:num",
+                                "pattern": "^([1-9]\\d*)(?: \\1$| ([-.].+)$|( .+)?$)"
+                            }
+                        ]
+                    },
+                    "street": ["premod", "predir", "pretype", "street", "streettype", "sufdir", "sufmod"],
+                    "unit": "bldgunit",
+                    "city": {
+                        "function": "chain",
+                        "variable": "place",
+                        "functions": [
+                            {
+                                "function": "first_non_empty",
+                                "fields": ["postcomm", "city"]
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:place",
+                                "pattern": "^\\s*(?!(?:UNINCORPORATED|.* COUNTY)\\s*$)(\\S.*?)\\s*$"
+                            }
+                        ]
+                    },
+                    "district": "county",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "zipcode",
+                        "pattern": "^\\s*(\\S.*?)\\s*$"
+                    },
+                    "id": "nguid_add"
+                }
+            }
+        ]
+    }
+}
