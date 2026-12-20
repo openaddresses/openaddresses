@@ -14,10 +14,11 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.1stdistrict.org/arcgis/rest/services/Deuel/deuelmapnetpro/FeatureServer/2",
+                "data": "https://www.1stdistrict.org/arcgis/rest/services/Deuel/deuelmapnetpro/FeatureServer/3",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
+                    "filter": "PROP_STREE LIKE '[0-9]%'",
                     "number": {
                         "function": "prefixed_number",
                         "field": "PROP_STREE"
@@ -32,11 +33,11 @@
         "parcels": [
             {
                 "name": "county",
-                "data": "https://www.1stdistrict.org/arcgis/rest/services/Deuel/deuelmapnetpro/FeatureServer/2",
+                "data": "https://www.1stdistrict.org/arcgis/rest/services/Deuel/deuelmapnetpro/FeatureServer/3",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "pid": "STR"
+                    "pid": "RECORD"
                 }
             }
         ]
