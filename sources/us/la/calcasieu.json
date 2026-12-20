@@ -1,0 +1,65 @@
+{
+    "schema": 2,
+    "coverage": {
+        "US Census": {
+            "geoid": "22019",
+            "name": "Calcasieu Parish",
+            "state": "Louisiana"
+        },
+        "country": "us",
+        "state": "la",
+        "county": "Calcasieu"
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://lak-dc-arcgis2.cppj.net/arcgis/rest/services/HubLayers/Addresses/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Calcasieu Parish Police Jury",
+                    "presumed": true,
+                    "remarks": "https://calcasieu-parish-gis-cppj.hub.arcgis.com/pages/data"
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "chain",
+                        "variable": "number_unit",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": [
+                                    "HNUM",
+                                    "UNIT"
+                                ],
+                                "format": "$1 $2"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:number_unit",
+                                "pattern": "^([0-9]+(?: 1/2)?)"
+                            }
+                        ]
+                    },
+                    "street": [
+                        "FEDIRP",
+                        "PreType",
+                        "FENAME",
+                        "FETYPE",
+                        "PostDir"
+                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "UNIT",
+                        "pattern": "^(?:1/2-?)?(.*)$"
+                    },
+                    "city": "CITY",
+                    "postcode": "ZIPCODE",
+                    "filter": "HNUM > 0"
+                }
+            }
+        ]
+    }
+}
