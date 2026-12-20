@@ -1,0 +1,41 @@
+{
+    "coverage": {
+        "country": "pt",
+        "state": "11",
+        "city": "Cascais"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://dadosabertos.cascais.pt/dataset/12406d7a-378b-4154-8b1b-e2ff9effc1d2/resource/e6e9abee-d47b-4b59-8e9e-79dd63139e6f/download/geocascais-numerospolicia.geojson",
+                "website": "https://dadosabertos.cascais.pt/dataset/geocascais-numerospolicia",
+                "license": {
+                    "text": "CC BY",
+                    "url": "http://www.opendefinition.org/licenses/cc-by",
+                    "attribution": true,
+                    "share-alike": false,
+                    "attribution name": "Câmara Municipal de Cascais"
+                },
+                "language": "pt",
+                "protocol": "http",
+                "conform": {
+                    "format": "geojson",
+                    "number": "numero_de_policia",
+                    "street": "rua_nome",
+                    "city": {
+                        "function": "regexp",
+                        "field": "codigo_postal",
+                        "pattern": "^[0-9]{4}-[0-9]{3} +(.+)$"
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "codigo_postal",
+                        "pattern": "^([0-9]{4}-[0-9]{3})"
+                    }
+                }
+            }
+        ]
+    }
+}
