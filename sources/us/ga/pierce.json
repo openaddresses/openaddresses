@@ -20,7 +20,18 @@
                 "conform": {
                     "format": "geojson",
                     "number": "ADDNUM",
-                    "street": "STREET"
+                    "unit": {
+                        "function": "regexp",
+                        "field": "STREET",
+                        "pattern": "^\\d+(?: ?1/2|[/-] ?\\d+)?\\s+(\\d+(?:-\\d+)?|[A-D](?:[/-][A-D]| & [A-D])?(?: \\d+-\\d+)?)\\s+(?!E:)"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "STREET",
+                        "pattern": "^(?:\\d+(?: ?1/2|[/-] ?\\d+)?\\s+(?!E:))?(?:(?:\\d+(?:-\\d+)?|[A-D](?:[/-][A-D]| & [A-D])?(?: \\d+-\\d+)?)\\s+(?!E:))?(.*?)(?:\\s*\\bE:.*)?$",
+                        "replace": "$1"
+                    },
+                    "filter": "ADDNUM IS NOT NULL AND ADDNUM<>' ' AND STREET<>' '"
                 },
                 "license": {
                     "attribution": true,
