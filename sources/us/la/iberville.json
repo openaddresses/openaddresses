@@ -1,0 +1,53 @@
+{
+    "schema": 2,
+    "coverage": {
+        "US Census": {
+            "geoid": "22047",
+            "name": "Iberville Parish",
+            "state": "Louisiana"
+        },
+        "country": "us",
+        "state": "la",
+        "county": "Iberville"
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services7.arcgis.com/6SHSRgj15reB1LOT/arcgis/rest/services/IBERVILLE_ADDRESS_Voters_Registration/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Iberville Parish",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "SNUMBER",
+                    "street": {
+                        "function": "chain",
+                        "variable": "street_wip",
+                        "functions": [
+                            {
+                                "function": "join",
+                                "fields": [
+                                    "SNAME",
+                                    "STYPE"
+                                ],
+                                "separator": " "
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:street_wip",
+                                "pattern": "^(.*?)(?: [0-9]+\\.[0-9]+)?( [A-Z]+)?$"
+                            }
+                        ]
+                    },
+                    "city": "Commuity",
+                    "postcode": "ZIPCODE",
+                    "filter": "SNUMBER IS NOT NULL AND SNUMBER NOT IN ('',' ')"
+                }
+            }
+        ]
+    }
+}
