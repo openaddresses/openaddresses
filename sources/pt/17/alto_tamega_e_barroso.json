@@ -1,0 +1,67 @@
+{
+    "coverage": {
+        "country": "pt",
+        "state": "17"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "region",
+                "data": "https://dados.gov.pt/s/resources/toponimia-e-numeracao-de-policia-no-alto-tamega-e-barroso/20230317-163939/toponimia-n-policia-at.gpkg",
+                "website": "https://dados.gov.pt/datasets/toponimia-e-numeracao-de-policia-no-alto-tamega-e-barroso",
+                "year": "2023",
+                "license": {
+                    "text": "CC BY 4.0",
+                    "url": "https://creativecommons.org/licenses/by/4.0/",
+                    "attribution": true,
+                    "share-alike": false,
+                    "attribution name": "Comunidade Intermunicipal do Alto Tâmega e Barroso"
+                },
+                "language": "pt",
+                "protocol": "http",
+                "conform": {
+                    "format": "gpkg",
+                    "layer": "Toponimia_N_Policia_AT",
+                    "number": {
+                        "function": "regexp",
+                        "field": "e0100_mo_4",
+                        "pattern": "^([0-9].*)$"
+                    },
+                    "street": [
+                        "e0100_mor_",
+                        "e0100_mo_1"
+                    ],
+                    "unit": {
+                        "function": "chain",
+                        "variable": "unit_wip",
+                        "functions": [
+                            {
+                                "function": "join",
+                                "fields": [
+                                    "e0100_mo_2",
+                                    "e0100_mo_3"
+                                ],
+                                "separator": " "
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:unit_wip",
+                                "pattern": "^((?:BL|LT) .+)$"
+                            }
+                        ]
+                    },
+                    "city": "e0100_mo_6",
+                    "postcode": {
+                        "function": "format",
+                        "fields": [
+                            "e0100_ctt_",
+                            "e0100_ct_1"
+                        ],
+                        "format": "$1-$2"
+                    }
+                }
+            }
+        ]
+    }
+}
