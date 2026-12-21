@@ -14,7 +14,7 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://services7.arcgis.com/tzrZqCyu9DgupjuD/arcgis/rest/services/Walker_911_GIS/FeatureServer/0",
+                "data": "https://services7.arcgis.com/tzrZqCyu9DgupjuD/arcgis/rest/services/Parcels/FeatureServer/0",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
@@ -30,12 +30,51 @@
                     "city": "PostalCity",
                     "postcode": "Zip"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://services7.arcgis.com/tzrZqCyu9DgupjuD/arcgis/rest/services/Parcels/FeatureServer/2",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "chain",
+                        "variable": "num",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": [
+                                    "house_no",
+                                    "extension"
+                                ],
+                                "format": "$1 $2"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:num",
+                                "pattern": "^(\\d+)(?: (1/2)| ([A-Z]))?(?: .*)?$",
+                                "replace": "$1$3 $2"
+                            }
+                        ]
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "unit",
+                        "pattern": "^(?!CF$)(.+)$"
+                    },
+                    "street": [
+                        "stdirect",
+                        "street_nam",
+                        "sttype"
+                    ],
+                    "filter": "house_no>0 AND street_nam<>' '"
+                }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://services7.arcgis.com/tzrZqCyu9DgupjuD/ArcGIS/rest/services/Parcels/FeatureServer/0",
+                "data": "https://services7.arcgis.com/tzrZqCyu9DgupjuD/arcgis/rest/services/Parcels/FeatureServer/2",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
