@@ -31,6 +31,51 @@
                     "region": "State",
                     "postcode": "ZIP_1"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://services2.arcgis.com/zPFLSOZ5HzUzzTQb/ArcGIS/rest/services/ParcelCamaJune2024/FeatureServer/0",
+                "website": "https://macon-bibb-county-open-data-maconbibb.hub.arcgis.com/",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "chain",
+                        "variable": "num",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": [
+                                    "HOUSE_NO",
+                                    "EXTENSION"
+                                ],
+                                "format": "$1 $2"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:num",
+                                "pattern": "^(\\d+)(?: ([A-Z]))?(?: .*)?$",
+                                "replace": "$1$2"
+                            }
+                        ]
+                    },
+                    "street": [
+                        "STREET_NAM",
+                        "STTYPE",
+                        "STDIRECT"
+                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "UNIT",
+                        "pattern": "^(?!(?:LANE|N/A) *$)(.+)$"
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "SITE_ZIP",
+                        "pattern": "^ *(3\\d{4})(?:\\d{4})? *$"
+                    },
+                    "filter": "HOUSE_NO>0 AND STREET_NAM>' '"
+                }
             }
         ],
         "parcels": [

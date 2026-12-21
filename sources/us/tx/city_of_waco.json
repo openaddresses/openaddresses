@@ -44,6 +44,57 @@
                     "region": "State",
                     "postcode": "Post_Code"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://gis.wacotx.gov/server/rest/services/Parcels/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "situs_num",
+                        "pattern": "^\\s*(\\d+[A-Z]?)\\b"
+                    },
+                    "street": {
+                        "function": "chain",
+                        "variable": "street",
+                        "functions": [
+                            {
+                                "function": "regexp",
+                                "field": "situs_street_sufix",
+                                "pattern": "^\\s*([A-Z]{2,4})\\s*$"
+                            },
+                            {
+                                "function": "join",
+                                "fields": [
+                                    "situs_street_prefx",
+                                    "situs_street",
+                                    "oa:street"
+                                ]
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:street",
+                                "pattern": "^(.*\\b(\\w+)) \\2$|^(.+)$",
+                                "replace": "$1$3"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:street",
+                                "pattern": "^(.*?)\\b0+(\\d.*)$|^(.+)$",
+                                "replace": "$1$2$3"
+                            }
+                        ]
+                    },
+                    "city": {
+                        "function": "regexp",
+                        "field": "situs_city",
+                        "pattern": "^\\s*([A-Za-z][A-Za-z .]*?)\\s*$"
+                    },
+                    "postcode": "situs_zip",
+                    "filter": "situs_num<>'' AND situs_street<>''"
+                }
             }
         ],
         "parcels": [

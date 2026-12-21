@@ -11,6 +11,28 @@
     },
     "schema": 2,
     "layers": {
+        "addresses": [
+            {
+                "name": "parcels",
+                "data": "https://map11.incog.org/arcgis11wa/rest/services/Parcels_CreekCo/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "situs",
+                        "pattern": "^0*([1-9]\\d*)\\s"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "situs",
+                        "pattern": "^0*[1-9]\\d*\\s+(.+?)(?:\\s+(?:SAPULPA|BRISTOW|MANNFORD|TULSA|KELLYVILLE|MOUNDS|KIEFER|DEPEW|OILTON|DRUMRIGHT|JENNINGS|STROUD|SAND SPRINGS|OAKHURST|SLICK|TERLTON|SHAMROCK|BEGGS|GLENPOOL|YALE))?\\s*$",
+                        "replace": "$1"
+                    },
+                    "filter": "situs LIKE '[0-9]%'"
+                }
+            }
+        ],
         "parcels": [
             {
                 "name": "county",
