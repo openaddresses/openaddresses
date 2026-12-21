@@ -36,6 +36,45 @@
                     "city": "MUNICIPALITY",
                     "region": "STATE"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://services2.arcgis.com/hQZvdtFxRzJpMtdS/ArcGIS/rest/services/Parcels/FeatureServer/0",
+                "website": "https://data-grantcountywa.opendata.arcgis.com/datasets/GrantCountyWA::parcels/about",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "Situs",
+                        "pattern": "^\\s*([0-9]+[A-Z]?(?: 1/2)?)(?=\\s|\\s*[/&-]\\s*[0-9])"
+                    },
+                    "street": {
+                        "function": "chain",
+                        "variable": "street_wip",
+                        "functions": [
+                            {
+                                "function": "regexp",
+                                "field": "Situs",
+                                "pattern": "^\\s*[0-9]+[A-Z]?(?: 1/2)?(?:\\s*[/&-]\\s*[0-9]+[A-Z]?)*(?:\\s+[0-9]+[A-Z]?(?=\\s))*(?:\\s+[A-D](?:\\s*&\\s*[A-D])+)?\\s+(.+?)(?:\\s+(?:(?:Lot|LOT|Apt|APT|Unit|UNIT|SP)#?\\s|#).*?)?(?:\\s+[0-9]{5})?\\s*(?:,.*)?$",
+                                "replace": "$1"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:street_wip",
+                                "pattern": "\\s+|$",
+                                "replace": " "
+                            }
+                        ]
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "Situs",
+                        "pattern": "^[^,]*?[A-Za-z]\\S*\\s+(?:(Lot|LOT|Apt|APT|Unit|UNIT|SP)(?:#\\s*|\\s+)|#\\s*)([A-Za-z0-9][^,]*?)\\s*(?:,.*)?$",
+                        "replace": "$1 $2"
+                    },
+                    "filter": "Situs LIKE '[1-9]%'"
+                }
             }
         ],
         "parcels": [
