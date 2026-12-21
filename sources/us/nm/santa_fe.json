@@ -23,6 +23,42 @@
                     ],
                     "unit": "UNITNUM"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://sfcomaps.santafecountynm.gov/restsvc/rest/services/LAND/Parcels/MapServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "Situs_Line_1",
+                        "pattern": "^([1-9]\\d*[A-Z]?)(?:\\s*-\\s*[A-Z0-9-]+|\\s*&\\s*\\d+)?(?: ([A-D])(?= ))?(?: +(1/2))?\\s.*$",
+                        "replace": "$1$2 $3"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "Situs_Line_1",
+                        "pattern": "^[1-9]\\d*[A-Z]?(?:\\s*-\\s*[A-Z0-9-]+|\\s*&\\s*\\d+)?(?: [A-D](?= ))?(?: +1/2)?\\s+(.+?)(?:\\s+(?:APT|UNIT|STE)\\s*\\S+)?\\s*$",
+                        "replace": "$1"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "Situs_Line_1",
+                        "pattern": "\\s(?:APT|UNIT|STE)\\s*(\\S+)\\s*$"
+                    },
+                    "city": {
+                        "function": "regexp",
+                        "field": "Situs_City",
+                        "pattern": "^\\s*([A-Z][A-Z .]*?)[\\s,]*$"
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "Situs_Zip",
+                        "pattern": "^\\s*(\\d{5})"
+                    },
+                    "filter": "Situs_Line_1 LIKE '[1-9]%'"
+                }
             }
         ],
         "parcels": [
