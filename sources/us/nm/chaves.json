@@ -14,18 +14,27 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://services.arcgis.com/LGtNQDlIZBdntoA9/ArcGIS/rest/services/NM_ChavesCo_assessor_parcels201803/FeatureServer/0",
+                "data": "https://services3.arcgis.com/2P9mvTRBkjNHMsaa/arcgis/rest/services/CC_Addresses/FeatureServer/128",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": {
-                        "function": "prefixed_number",
-                        "field": "PROP_ADD"
-                    },
-                    "street": {
-                        "function": "postfixed_street",
-                        "field": "PROP_ADD"
-                    }
+                    "number": "ADD_NUMBER",
+                    "street": [
+                        "STR_DIR",
+                        "STR_PRETYPE",
+                        "STR_NAME",
+                        "STR_SUFFIX",
+                        "POST_DIR"
+                    ],
+                    "city": "COMNAME",
+                    "postcode": "ZIPCODE"
+                },
+                "website": "https://experience.arcgis.com/experience/d9432c6684454c1690d47533ac60f503",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Chaves County GIS",
+                    "presumed": true,
+                    "remarks": "https://experience.arcgis.com/experience/d9432c6684454c1690d47533ac60f503"
                 }
             }
         ]
