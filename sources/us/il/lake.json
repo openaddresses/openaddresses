@@ -33,6 +33,47 @@
                     "region": "ST_FINAL",
                     "postcode": "ZIP_FIVE"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://maps.lakecountyil.gov/arcgis/rest/services/GISMapping/WABParcels/MapServer/12",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": [
+                        "situs_cmptaddr_number_legdat",
+                        "situs_cmptaddr_numsuf_legdat"
+                    ],
+                    "street": [
+                        "situs_cmptaddr_direct_legdat",
+                        "situs_cmptaddr_name_legdat",
+                        "situs_cmptaddr_suffix_legdat"
+                    ],
+                    "unit": {
+                        "function": "chain",
+                        "variable": "unit_wip",
+                        "functions": [
+                            {
+                                "function": "join",
+                                "fields": [
+                                    "situs_cmptaddr_unit_legdat",
+                                    "situs_cmptaddr_untnum_legdat"
+                                ],
+                                "separator": " "
+                            },
+                            {
+                                "function": "first_non_empty",
+                                "fields": [
+                                    "oa:unit_wip",
+                                    "situs_addr_line_2"
+                                ]
+                            }
+                        ]
+                    },
+                    "city": "situs_addr_city",
+                    "postcode": "situs_addr_zip_legdat",
+                    "filter": "situs_cmptaddr_number_legdat<>'0' AND situs_cmptaddr_number_legdat<>'' AND situs_cmptaddr_name_legdat<>''"
+                }
             }
         ],
         "parcels": [
