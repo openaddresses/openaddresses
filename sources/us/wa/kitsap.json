@@ -17,18 +17,19 @@
                 "license": {
                     "url": "https://www.kitsapgov.com/dis/Pages/resources.aspx#disclaimer"
                 },
-                "protocol": "http",
-                "compression": "zip",
-                "note": "point shapefile siteaddr.shp, address columns: FULL_ADDR, CITY, STATE, ZIP_CODE",
-                "data": "https://ftp.co.kitsap.wa.us/data/gis/datacd/arcview/layers/parcel/siteaddr.zip",
+                "protocol": "ESRI",
+                "data": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/Site_Address_Points/FeatureServer/0",
                 "website": "https://www.kitsapgov.com/dis/Pages/resources.aspx",
                 "conform": {
-                    "format": "shapefile",
+                    "format": "geojson",
                     "number": "HOUSE_NO",
                     "street": [
-                        "STREETNAME",
-                        "STREETTYPE"
+                        "PREFIX",
+                        "STREET_NAME",
+                        "STREET_TYPE",
+                        "SUFFIX"
                     ],
+                    "unit": "BLDG_DESIG",
                     "city": "CITY",
                     "postcode": "ZIP_CODE"
                 }
@@ -40,12 +41,11 @@
                 "license": {
                     "url": "https://www.kitsapgov.com/dis/Pages/resources.aspx#disclaimer"
                 },
-                "protocol": "http",
-                "compression": "zip",
-                "data": "https://ftp.co.kitsap.wa.us/data/gis/datacd/arcview/layers/parcel/parcels.zip",
+                "protocol": "ESRI",
+                "data": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/Tax_Parcel_lot_polygons/FeatureServer/0",
                 "website": "https://www.kitsapgov.com/dis/Pages/resources.aspx",
                 "conform": {
-                    "format": "shapefile",
+                    "format": "geojson",
                     "pid": "PID"
                 }
             }
@@ -56,12 +56,11 @@
                 "license": {
                     "url": "https://www.kitsapgov.com/dis/Pages/resources.aspx#disclaimer"
                 },
-                "protocol": "http",
-                "compression": "zip",
-                "data": "https://ftp.co.kitsap.wa.us/data/gis/datacd/arcview/layers/parcel/footprints.zip",
+                "protocol": "ESRI",
+                "data": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/Building_Outlines/FeatureServer/0",
                 "website": "https://www.kitsapgov.com/dis/Pages/resources.aspx",
                 "conform": {
-                    "format": "shapefile"
+                    "format": "geojson"
                 }
             }
         ]
