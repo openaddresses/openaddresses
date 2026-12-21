@@ -28,6 +28,53 @@
                     "unit": "AptNum",
                     "city": "Community"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://gis.tazewell-il.gov/arcgis/rest/services/Hosted/Parcel_Fabric_Layers_Map/FeatureServer/2",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "site_address",
+                        "pattern": "^(\\d+(?:[A-Z]|-?1/2| 1/2)?)(?=[\\s&-])"
+                    },
+                    "street": {
+                        "function": "chain",
+                        "variable": "street_wip",
+                        "functions": [
+                            {
+                                "function": "regexp",
+                                "field": "site_address",
+                                "pattern": "^(.*?)\\s*\\([^)]*\\)(.*)$|^(.*)$",
+                                "replace": "$1$2$3"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:street_wip",
+                                "pattern": "^\\d+(?:[A-Z]|-?1/2| 1/2)?(?:\\s*[-&]\\s*(?:\\d+(?:[A-Z]|-?1/2| 1/2)?|[A-Z]\\b))?(?:\\s+(?:\\d+-\\d+|[A-Z]\\s*&\\s*[A-Z]|[A-Z]-[A-Z]))?\\s+(.+?)(?:\\s+&\\s.*)?(?:\\s+(?:(?:UNIT|APT|STE|SUITE)\\s+\\S+|#\\s?\\S+|\\d+\\s*[-&]\\s*\\d+|[A-Z]-[A-Z]?|(?<=\\s(?:DR|ST|RD|CT|LN)\\s)[A-DF-MO-RT-VX-Z]))?$",
+                                "replace": "$1"
+                            }
+                        ]
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "site_address",
+                        "pattern": "\\s(?:(?:UNIT|APT|STE|SUITE)\\s+|#\\s?)([A-Z0-9]+(?:-[A-Z0-9]+)?)$|\\s(?:DR|ST|RD|CT|LN)\\s([A-DF-MO-RT-VX-Z])$"
+                    },
+                    "city": {
+                        "function": "regexp",
+                        "field": "site_csz",
+                        "pattern": "^(.+?)\\s+IL\\s+\\d{5}"
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "site_csz",
+                        "pattern": "\\sIL\\s+(\\d{5})(?:-\\d{4})?$"
+                    },
+                    "filter": "(site_address LIKE '1%' OR site_address LIKE '2%' OR site_address LIKE '3%' OR site_address LIKE '4%' OR site_address LIKE '5%' OR site_address LIKE '6%' OR site_address LIKE '7%' OR site_address LIKE '8%' OR site_address LIKE '9%') AND site_address NOT LIKE '_ST %' AND site_address NOT LIKE '_ND %' AND site_address NOT LIKE '_RD %' AND site_address NOT LIKE '_TH %' AND site_address NOT LIKE '__TH %' AND site_address NOT LIKE '%,%'"
+                }
             }
         ],
         "parcels": [
