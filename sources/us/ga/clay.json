@@ -1,0 +1,74 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "13061",
+            "name": "Clay County",
+            "state": "Georgia"
+        },
+        "country": "us",
+        "state": "ga",
+        "county": "clay"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services1.arcgis.com/Ug5xGQbHsD8zuZzM/arcgis/rest/services/Clay_County_Parcels_10_23/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "River Valley Regional Commission",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "chain",
+                        "variable": "num",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": [
+                                    "house_no",
+                                    "extension"
+                                ],
+                                "format": "$1$2"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:num",
+                                "pattern": "^([1-9][0-9]*[A-DF-MO-RT-VX-Z]?)[NSEW]?$",
+                                "replace": "$1"
+                            }
+                        ]
+                    },
+                    "street": {
+                        "function": "chain",
+                        "variable": "st",
+                        "functions": [
+                            {
+                                "function": "format",
+                                "fields": [
+                                    "house_no",
+                                    "extension",
+                                    "stdirect",
+                                    "street_nam",
+                                    "sttype"
+                                ],
+                                "format": "$1#$2 $3 $4 $5"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:st",
+                                "pattern": "^[0-9]+(?:#(?:([NSEW])|[A-Z]))?\\s*(.*?)\\s*$",
+                                "replace": "$1 $2"
+                            }
+                        ]
+                    },
+                    "filter": "house_no > 0 AND street_nam <> ' '"
+                }
+            }
+        ]
+    }
+}
