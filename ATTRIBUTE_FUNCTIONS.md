@@ -479,7 +479,7 @@ Arguably, the hardest part about defining sources correctly is making sure that 
 
 Acceptance tests are entirely optional but are helpful in maintaining sources.  For example, some sources, like the [Czech Republic](https://github.com/openaddresses/openaddresses/blob/master/sources/cz/countrywide.json), contain highly complicated and fragile `regexp` patterns.  The acceptance tests provide a codified justification for the complexity of the patterns so future maintainers have a base level of understanding that doesn't have to be learned the hard way.  While optional, acceptance tests are recommended for all but the most trivial `regexp` patterns.
 
-The `test` element is a child of the source root and contains the following required fields:
+The `test` element is a child of the layer object (next to `conform`) and contains the following required fields:
 
 | property | type | description | values
 | -------- | ---- | ----------- | ------
