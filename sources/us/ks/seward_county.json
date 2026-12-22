@@ -1,0 +1,49 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "20175",
+            "name": "Seward County",
+            "state": "Kansas"
+        },
+        "country": "us",
+        "state": "ks",
+        "county": "Seward"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/nRkmtZHjCBp13izw/arcgis/rest/services/AddPts_CityDec032024/FeatureServer/20",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "City of Liberal, Kansas",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": [
+                        "HNO",
+                        "HNS"
+                    ],
+                    "street": [
+                        "PRD",
+                        "STP",
+                        "RD",
+                        "STS",
+                        "POD"
+                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "UNIT",
+                        "pattern": "^(\\S+)\\s+(\\S+)$|^(\\S+)$",
+                        "replace": "$1 $2$3"
+                    },
+                    "postcode": "ZIP",
+                    "filter": "HNO > 0 AND RD IS NOT NULL AND RD <> ' ' AND (NOTES IS NULL OR NOTES <> 'NOT OFFICIAL ADDRESS POINT')"
+                }
+            }
+        ]
+    }
+}
