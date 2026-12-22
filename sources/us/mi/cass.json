@@ -1,0 +1,66 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "26027",
+            "name": "Cass County",
+            "state": "Michigan"
+        },
+        "country": "us",
+        "state": "mi",
+        "county": "Cass"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services3.arcgis.com/2Pxs2zBdOuEfbewK/arcgis/rest/services/Voter_Address_Points_2026_with_Precinct_Info/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=9d8de1e93e6843ccb8b33c26c7a8054a",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Cass County GIS",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "Physical LIKE '[1-9]%' AND NOT Physical LIKE '[1-9][A-Z]%' AND NOT Physical LIKE '[1-9][0-9][A-Z]%' AND NOT Physical LIKE '99999 %'",
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "Physical"
+                    },
+                    "street": {
+                        "function": "postfixed_street",
+                        "field": "Physical",
+                        "may_contain_units": true
+                    },
+                    "unit": {
+                        "function": "postfixed_unit",
+                        "field": "Physical"
+                    },
+                    "city": {
+                        "function": "chain",
+                        "variable": "city_wip",
+                        "functions": [
+                            {
+                                "function": "remove_prefix",
+                                "field": "Physical_City",
+                                "field_to_remove": "Physical"
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "oa:city_wip",
+                                "pattern": "^(.+) MI [0-9]{5}$"
+                            }
+                        ]
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "Physical_City",
+                        "pattern": " MI ([0-9]{5})$"
+                    }
+                }
+            }
+        ]
+    }
+}
