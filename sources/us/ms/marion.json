@@ -1,0 +1,43 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "28091",
+            "name": "Marion County",
+            "state": "Mississippi"
+        },
+        "country": "us",
+        "state": "ms",
+        "county": "Marion"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Marion County E911",
+                    "presumed": true
+                },
+                "data": "https://services3.arcgis.com/nJbIFHiSnaX0z0hS/arcgis/rest/services/MarionMSE911/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "filter": "Address > 0",
+                    "number": [
+                        "Address",
+                        "AddSuf"
+                    ],
+                    "street": "Label",
+                    "unit": {
+                        "function": "regexp",
+                        "field": "FullAddr",
+                        "pattern": "#\\s*([^/\\s]+)\\s*$"
+                    },
+                    "city": "Post_Comm",
+                    "postcode": "Zipcode"
+                }
+            }
+        ]
+    }
+}
