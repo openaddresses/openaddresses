@@ -1,0 +1,54 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "26017",
+            "name": "Bay County",
+            "state": "Michigan"
+        },
+        "country": "us",
+        "state": "mi",
+        "county": "Bay"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services9.arcgis.com/VCZSohy9bsHzD6Fq/arcgis/rest/services/Parcels/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=1e85e14971294c4e9d1aa05a6cf788cb",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Bay County Road Commission",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "propstreet LIKE '[1-9]%' AND NOT propstreet LIKE '[1-9][A-Z]%' AND NOT propstreet LIKE '[1-9][0-9][A-Z]%'",
+                    "number": {
+                        "function": "regexp",
+                        "field": "propstreet",
+                        "pattern": "^([0-9]+(?:\\.[0-9])?) "
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "propstreet",
+                        "pattern": "^[0-9]+(?:\\.[0-9])? +(.+?)(?: +(?:UNIT|APT|STE) ?#?[0-9A-Z]+| +#[0-9A-Z]+)?$"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "propstreet",
+                        "pattern": "[0-9A-Z] +((?:UNIT|APT|STE) ?#?[0-9A-Z]+|#[0-9A-Z]+)$"
+                    },
+                    "city": "propcity",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "propzip",
+                        "pattern": "^([0-9]{5})"
+                    },
+                    "id": "PARCELID"
+                }
+            }
+        ]
+    }
+}
