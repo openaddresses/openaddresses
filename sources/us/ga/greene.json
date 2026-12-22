@@ -27,8 +27,15 @@
                     "format": "geojson",
                     "number": "HOUSE_NO",
                     "street": "FULL_NAME",
-                    "city": "COMMUNITY",
-                    "postcode": "ZIP_CODE"
+                    "unit": "ADR_SUB_NO",
+                    "city": {
+                        "function": "regexp",
+                        "field": "COMMUNITY",
+                        "pattern": "^\\s*(.*?)\\s*$",
+                        "replace": "$1"
+                    },
+                    "postcode": "ZIP_CODE",
+                    "filter": "(ADD_STATUS IS NULL OR ADD_STATUS NOT IN ('Inactive','Unknown')) AND HOUSE_NO > 0 AND FULL_NAME NOT LIKE '% COUNTY'"
                 }
             }
         ]
