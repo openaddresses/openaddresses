@@ -1,0 +1,39 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "40077",
+            "name": "Latimer County",
+            "state": "Oklahoma"
+        },
+        "country": "us",
+        "state": "ok",
+        "county": "Latimer"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services.arcgis.com/mq0BGE5kHpm8mHFz/arcgis/rest/services/ADDRESS_POINT_LatimerState/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Latimer County, Oklahoma and GeoComm",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": [
+                        "AddNumber",
+                        "AddNumSuf"
+                    ],
+                    "street": "FullName",
+                    "unit": "BldgUnit",
+                    "city": "PostComm",
+                    "postcode": "Zipcode",
+                    "filter": "AddNumber > 0 AND FullName IS NOT NULL AND FullName <> ''"
+                }
+            }
+        ]
+    }
+}
