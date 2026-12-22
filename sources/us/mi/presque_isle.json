@@ -1,0 +1,46 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "26141",
+            "name": "Presque Isle County",
+            "state": "Michigan"
+        },
+        "country": "us",
+        "state": "mi",
+        "county": "Presque Isle"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services8.arcgis.com/RUvpXNNUNSmVfBiQ/arcgis/rest/services/parcels/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Presque Isle County",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "PROP_ADDRE IS NOT NULL AND PROP_ADDRE <> ' ' AND PROP_ADDRE <> ''",
+                    "id": "Parcel_ID",
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "PROP_ADDRE"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "PROP_ADDRE",
+                        "pattern": "^\\s*[0-9]+\\s+(.+?)(?:\\s+UNIT\\s.*)?\\s*$"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "PROP_ADDRE",
+                        "pattern": "^.*\\s(UNIT\\s.+?)\\s*$"
+                    }
+                }
+            }
+        ]
+    }
+}
