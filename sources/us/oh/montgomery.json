@@ -26,8 +26,12 @@
                 "compression": "zip",
                 "conform": {
                     "format": "shapefile",
-                    "file": "Address_pts.shp",
-                    "number": "ADDR_NUM",
+                    "file": "MC_Address_Pts.shp",
+                    "number": {
+                        "function": "regexp",
+                        "field": "ADDR_NUM",
+                        "pattern": "^([0-9].*)$"
+                    },
                     "street": [
                         "PRE_DIR",
                         "PRE_TYPE",
