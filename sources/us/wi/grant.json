@@ -14,17 +14,26 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://gcarcgis.co.grant.wi.gov/server/rest/services/Address_Numbers/MapServer/0",
+                "data": "https://gcarcgis.co.grant.wi.gov/server/rest/services/NG911_Addressing/Physical_Address/FeatureServer/0",
+                "website": "https://gcarcgis.co.grant.wi.gov/portal/home/index.html",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": [
-                        "PREADDRNUM",
-                        "ADDRNUM",
-                        "ADDRNUMSUF"
-                    ],
-                    "street": "FULLNAME",
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "FULLADDR"
+                    },
+                    "street": {
+                        "function": "postfixed_street",
+                        "field": "FULLADDR"
+                    },
                     "id": "GlobalID"
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Grant County",
+                    "presumed": true,
+                    "remarks": "https://gcarcgis.co.grant.wi.gov/portal/home/index.html"
                 }
             }
         ],
