@@ -1,0 +1,52 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "26031",
+            "name": "Cheboygan County",
+            "state": "Michigan"
+        },
+        "country": "us",
+        "state": "mi",
+        "county": "Cheboygan"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/j6ueqNZduqQcCpQQ/arcgis/rest/services/Relationship_class/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=983b0f8d7f154e9f8692e882fd56783a",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Cheboygan County",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "propstreetcombined LIKE '[1-9]%'",
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "propstreetcombined"
+                    },
+                    "street": {
+                        "function": "postfixed_street",
+                        "field": "propstreetcombined",
+                        "may_contain_units": true
+                    },
+                    "unit": {
+                        "function": "postfixed_unit",
+                        "field": "propstreetcombined"
+                    },
+                    "city": "propcity",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "propzip",
+                        "pattern": "^([0-9]{5})"
+                    },
+                    "id": "PARCEL_NO"
+                }
+            }
+        ]
+    }
+}
