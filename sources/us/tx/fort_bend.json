@@ -1,0 +1,42 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "48157",
+            "name": "Fort Bend County",
+            "state": "Texas"
+        },
+        "country": "us",
+        "state": "tx",
+        "county": "Fort Bend"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://gisportal.fortbendcountytx.gov/arcgis/rest/services/Address_Points_Public/FeatureServer/1",
+                "website": "https://gis.fbctx.gov/",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.fortbendcountytx.gov/your-county/about-us/disclaimers",
+                    "attribution": true,
+                    "attribution name": "Fort Bend County GIS",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "ADD_NUMBER",
+                    "street": [
+                        "PREFIX",
+                        "NAME",
+                        "ST_TYPE",
+                        "SUFFIX"
+                    ],
+                    "unit": "ADD_UNIT",
+                    "city": "POSTAL",
+                    "postcode": "ZIP"
+                }
+            }
+        ]
+    }
+}
