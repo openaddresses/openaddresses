@@ -15,31 +15,25 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://seshat.datasd.org/gis_address_points_apn/addrapn_datasd.zip",
-                "website": "https://data.sandiego.gov/datasets/address-points-apn/",
+                "data": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/APO/MapServer/4",
+                "website": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/APO/MapServer/4",
                 "license": {
-                    "text": "ODC PDDL",
-                    "url": "https://opendefinition.org/licenses/odc-pddl/",
+                    "text": "The data is provided as is, with no warranties of accuracy or completeness.",
+                    "url": "https://webmaps.sandiego.gov/arcgis/rest/services/DSD/APO/MapServer/4/iteminfo?f=pjson",
                     "attribution": false,
-                    "share-alike": false
+                    "attribution name": "City of San Diego, Development Services Department",
+                    "share-alike": false,
+                    "presumed": true
                 },
-                "compression": "zip",
-                "protocol": "http",
+                "protocol": "ESRI",
                 "conform": {
-                    "format": "shapefile",
-                    "unit": "addrunit",
+                    "format": "geojson",
+                    "unit": "ADDR_UNIT",
                     "number": [
-                        "addrnmbr",
-                        "addrfrac"
+                        "ADDR_NUM",
+                        "ADDR_FRAC"
                     ],
-                    "street": [
-                        "addrpdir",
-                        "addrname",
-                        "addrsfx",
-                        "addrpostd"
-                    ],
-                    "postcode": "addrzip",
-                    "city": "community"
+                    "street": "FULL_ROADNAME"
                 }
             }
         ]
