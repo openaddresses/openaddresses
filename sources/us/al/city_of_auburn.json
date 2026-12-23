@@ -21,12 +21,28 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://gis.auburnalabama.org/public/rest/services/Main/COABasemap/MapServer/2",
+                "data": "https://ocean.auburnalabama.org/arcgis/rest/services/Civic/Addresses/FeatureServer/0",
+                "website": "https://www.auburnalabama.org/maps/",
+                "license": {
+                    "url": "https://www.auburnalabama.org/maps/#disclaimer",
+                    "attribution": true,
+                    "attribution name": "City of Auburn, AL GIS Division",
+                    "share-alike": false,
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "number": "AddressNumber",
-                    "street": "FullStreet",
+                    "street": [
+                        "StreetNamePreMod",
+                        "StreetNamePreDir",
+                        "StreetNamePreType",
+                        "StreetName",
+                        "StreetNamePostType",
+                        "StreetNamePostDir",
+                        "StreetNamePostMod"
+                    ],
                     "unit": ["SubAddressType", "SubAddress"],
                     "city": "MailingCity",
                     "region": "State",
@@ -37,7 +53,15 @@
         "parcels": [
             {
                 "name": "city",
-                "data": "https://gis.auburnalabama.org/public/rest/services/Main/COABasemap/MapServer/6",
+                "data": "https://ocean.auburnalabama.org/arcgis/rest/services/Civic/Parcels/FeatureServer/3",
+                "website": "https://www.auburnalabama.org/maps/",
+                "license": {
+                    "url": "https://www.auburnalabama.org/maps/#disclaimer",
+                    "attribution": true,
+                    "attribution name": "City of Auburn, AL GIS Division",
+                    "share-alike": false,
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
@@ -48,7 +72,15 @@
         "buildings": [
             {
                 "name": "city",
-                "data": "https://gis.auburnalabama.org/public/rest/services/Main/COABasemap/MapServer/5",
+                "data": "https://ocean.auburnalabama.org/arcgis/rest/services/Civic/Structures/FeatureServer/4",
+                "website": "https://www.auburnalabama.org/maps/",
+                "license": {
+                    "url": "https://www.auburnalabama.org/maps/#disclaimer",
+                    "attribution": true,
+                    "attribution name": "City of Auburn, AL GIS Division",
+                    "share-alike": false,
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson"
