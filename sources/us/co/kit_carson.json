@@ -11,6 +11,35 @@
         "county": "Kit Carson"
     },
     "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Kit Carson County",
+                    "presumed": true
+                },
+                "data": "https://services.arcgis.com/4YineAQdtmx0tv46/ArcGIS/rest/services/KitCarson_ParcelPolyJoin/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "filter": "STREETNO > 0",
+                    "number": "STREETNO",
+                    "street": [
+                        "DIRECTION",
+                        "STREETNAME",
+                        "DESIGNATION",
+                        "DIRECTIONSUFFIX"
+                    ],
+                    "city": "LOCCITY",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "ZIPCODE1",
+                        "pattern": "^([1-9][0-9]{4})$"
+                    }
+                }
+            }
+        ],
         "parcels": [
             {
                 "name": "county",
