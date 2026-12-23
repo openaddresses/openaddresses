@@ -1,0 +1,102 @@
+{
+    "schema": 2,
+    "coverage": {
+        "country": "us",
+        "state": "pa",
+        "county": "Schuylkill",
+        "US Census": {
+            "geoid": "42107",
+            "name": "Schuylkill County",
+            "state": "Pennsylvania"
+        }
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services.co.schuylkill.pa.us/arcgis/rest/services/Hosted/Addresses/FeatureServer/0",
+                "website": "https://services.co.schuylkill.pa.us/mapviewer/",
+                "license": {
+                    "url": "https://schuylkillcountypa.gov/about_us/about/disclaimer.php",
+                    "text": "The information provided herewith is solely for your own use and cannot be sold.",
+                    "attribution": true,
+                    "attribution name": "Schuylkill County",
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "format",
+                        "fields": [
+                            "add_number",
+                            "addnum_suf"
+                        ],
+                        "format": "$1 $2"
+                    },
+                    "street": [
+                        "st_predir",
+                        "st_pretyp",
+                        "st_name",
+                        "st_postyp",
+                        "st_posdir"
+                    ],
+                    "unit": "unit",
+                    "city": "msagcomm",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "nzip",
+                        "pattern": "^([1-9][0-9]{4})$"
+                    }
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "county",
+                "data": "https://services.co.schuylkill.pa.us/arcgis/rest/services/Hosted/Parcels/FeatureServer/0",
+                "website": "https://services.co.schuylkill.pa.us/mapviewer/",
+                "license": {
+                    "url": "https://schuylkillcountypa.gov/about_us/about/disclaimer.php",
+                    "text": "The information provided herewith is solely for your own use and cannot be sold.",
+                    "attribution": true,
+                    "attribution name": "Schuylkill County",
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "pid": "taxidnumbe"
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "county",
+                "data": "https://services.co.schuylkill.pa.us/arcgis/rest/services/Hosted/Road_Centerlines/FeatureServer/0",
+                "website": "https://services.co.schuylkill.pa.us/mapviewer/",
+                "license": {
+                    "url": "https://schuylkillcountypa.gov/about_us/about/disclaimer.php",
+                    "text": "The information provided herewith is solely for your own use and cannot be sold.",
+                    "attribution": true,
+                    "attribution name": "Schuylkill County",
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "name": [
+                        "prd",
+                        "stn",
+                        "sts",
+                        "pod"
+                    ],
+                    "addr_from_left": "fromleft",
+                    "addr_to_left": "toleft",
+                    "addr_from_right": "fromright",
+                    "addr_to_right": "toright"
+                }
+            }
+        ]
+    }
+}
