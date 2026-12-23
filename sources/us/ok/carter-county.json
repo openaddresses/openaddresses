@@ -14,8 +14,15 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://ardmoregis.ardmorecity.org/arcgis/rest/services/ArdGIS/ArdCarterAddress/MapServer/0",
+                "data": "https://ardmoregis.newedgeservices.com/arcgis/rest/services/%C2%A9ArdmoreGIS_/MapServer/1",
+                "website": "https://ardmoregis.ardmorecity.org/",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://ardmoregis.maps.arcgis.com/apps/webappviewer/index.html?id=d0fdb99e850541029b16e960d47bb985",
+                    "attribution": true,
+                    "attribution name": "City of Ardmore GIS",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson",
                     "number": [
@@ -27,13 +34,17 @@
                         "PreMod",
                         "PreDir",
                         "PreType",
-                        "STREET",
+                        "Street",
                         "StreetType",
                         "SufDir"
                     ],
                     "unit": "UnitNum",
                     "postcode": "ZIPCODE",
-                    "city": "COMMUNITY"
+                    "city": {
+                        "function": "regexp",
+                        "field": "City",
+                        "pattern": "^(?!.* COUNTY$|UNINCORPORATED$)(.*)$"
+                    }
                 }
             }
         ]
