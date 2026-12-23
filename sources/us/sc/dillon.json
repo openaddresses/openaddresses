@@ -1,0 +1,65 @@
+{
+    "schema": 2,
+    "coverage": {
+        "country": "us",
+        "state": "sc",
+        "county": "Dillon",
+        "US Census": {
+            "geoid": "45033",
+            "name": "Dillon County",
+            "state": "South Carolina"
+        }
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://github.com/openaddresses/openaddresses/files/6012924/Addresses.zip",
+                "website": "https://www.dilloncountysc.org/departments/gis.php",
+                "protocol": "http",
+                "compression": "zip",
+                "year": "2021",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Dillon County GIS",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "shapefile",
+                    "file": "Addresses/45033Addresses_point.shp",
+                    "number": {
+                        "function": "regexp",
+                        "field": "House",
+                        "pattern": "^([1-9][0-9]*)"
+                    },
+                    "street": [
+                        "Dir",
+                        "Street"
+                    ],
+                    "unit": "Suffix",
+                    "city": "Community"
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "county",
+                "data": "https://github.com/openaddresses/openaddresses/files/6012925/Dillon.County.Parcel.Shapefile.zip",
+                "website": "https://www.dilloncountysc.org/departments/gis.php",
+                "protocol": "http",
+                "compression": "zip",
+                "year": "2021",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Dillon County GIS",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "shapefile",
+                    "file": "Dillon County Parcel Shapefile/45033Parcels_area.shp",
+                    "pid": "CAMA_PIN"
+                }
+            }
+        ]
+    }
+}
