@@ -1,0 +1,90 @@
+{
+    "schema": 2,
+    "coverage": {
+        "US Census": {
+            "geoid": "22057",
+            "name": "Lafourche Parish",
+            "state": "Louisiana"
+        },
+        "country": "us",
+        "state": "la",
+        "county": "Lafourche"
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services1.arcgis.com/hg2WR9ukwQebQrXp/arcgis/rest/services/Working_addressingFile__MGO_SHARE/FeatureServer/1",
+                "website": "https://data-lpg.opendata.arcgis.com",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Lafourche Parish Government",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": "addrnum",
+                    "street": "fullname",
+                    "unit": {
+                        "function": "first_non_empty",
+                        "fields": [
+                            "unitid",
+                            "addrnumsuf"
+                        ]
+                    },
+                    "city": "municipality",
+                    "postcode": "zipcode"
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "county",
+                "data": "https://services1.arcgis.com/hg2WR9ukwQebQrXp/arcgis/rest/services/Lafourche_Parish_Base_Map_WFL1/FeatureServer/4",
+                "website": "https://data-lpg.opendata.arcgis.com",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Lafourche Parish Government",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "pid": "PIN"
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "county",
+                "data": "https://services1.arcgis.com/hg2WR9ukwQebQrXp/arcgis/rest/services/Lafourche_Parish_Base_Map_WFL1/FeatureServer/2",
+                "website": "https://data-lpg.opendata.arcgis.com",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Lafourche Parish Government",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "name": [
+                        "PRE_DIR",
+                        "STR_NAME",
+                        "SUFFIX",
+                        "POST_DIR"
+                    ],
+                    "addr_from_left": "FRADDL",
+                    "addr_to_left": "TOADDL",
+                    "addr_from_right": "FRADDR",
+                    "addr_to_right": "TOADDR",
+                    "zip_left": "ZIP",
+                    "zip_right": "ZIP"
+                }
+            }
+        ]
+    }
+}
