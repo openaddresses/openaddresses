@@ -14,39 +14,48 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://gis.browncountywi.gov/arcgis/rest/services/Addresses/MapServer/2",
+                "data": "https://bcgis.browncountywi.gov/arcgis/rest/services/AddressesAndStructures/AddressesAndStructures/MapServer/20",
+                "website": "https://www.browncountywi.gov/departments/planning-and-land-services/land-information-office/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Brown County",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
+                    "filter": "(Status IS NULL OR Status NOT LIKE 'Inactive%') AND Add_Number > 0",
                     "number": [
-                        "AddNum",
-                        "AddNumSuffix"
+                        "Add_Number",
+                        "AddNum_Suf"
                     ],
-                    "street": [
-                        "StreetPrefix",
-                        "StreetName",
-                        "StreetSuffix_BC"
-                    ],
-                    "unit": "UnitID",
-                    "city": "Municipality",
-                    "postcode": "ZIPCode"
+                    "street": "FullStNm",
+                    "unit": "Unit",
+                    "city": "Inc_Muni",
+                    "postcode": "Post_Code"
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://gis.browncountywi.gov/arcgis/rest/services/ParcelPolygons/MapServer/1",
+                "data": "https://bcgis.browncountywi.gov/arcgis/rest/services/Parcels/ParcelPolygons/MapServer/20",
+                "website": "https://www.browncountywi.gov/departments/planning-and-land-services/land-information-office/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Brown County",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "pid": "PARCELID",
+                    "pid": "ParcelID",
                     "owners": [
                         {
-                            "name": "OWNERNME1"
+                            "name": "OwnerNme1"
                         },
                         {
-                            "name": "OWNERNME2"
+                            "name": "OwnerNme2"
                         }
                     ]
                 }
@@ -55,30 +64,49 @@
         "centerlines": [
             {
                 "name": "county",
-                "data": "https://gis.browncountywi.gov/arcgis/rest/services/BaseLayers/MapServer/17",
+                "data": "https://bcgis.browncountywi.gov/arcgis/rest/services/Transportation/Roads/MapServer/70",
+                "website": "https://www.browncountywi.gov/departments/planning-and-land-services/land-information-office/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Brown County",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "name": [
-                        "StreetPrefix",
-                        "StreetName",
-                        "StreetSuffix"
-                    ],
-                    "addr_from_left": "FrAddL",
-                    "addr_to_left": "ToAddL",
-                    "addr_from_right": "FrAddR",
-                    "addr_to_right": "ToAddR",
-                    "zip_left": "ZipLeft",
-                    "zip_right": "ZipRight",
-                    "speed": "Speed_Limit",
-                    "oneway": "OneWay"
+                    "name": "FullStNm",
+                    "addr_from_left": "FromAddr_L",
+                    "addr_to_left": "ToAddr_L",
+                    "addr_from_right": "FromAddr_R",
+                    "addr_to_right": "ToAddr_R",
+                    "zip_left": "PostCode_L",
+                    "zip_right": "PostCode_R",
+                    "speed": {
+                        "function": "mph_to_kph",
+                        "field": "SpeedLimit"
+                    },
+                    "oneway": {
+                        "function": "map",
+                        "field": "OneWay",
+                        "mapping": {
+                            "FT": "yes",
+                            "TF": "reverse",
+                            "0": "no"
+                        }
+                    }
                 }
             }
         ],
         "buildings": [
             {
                 "name": "county",
-                "data": "https://gis.browncountywi.gov/arcgis/rest/services/BaseLayers/MapServer/22",
+                "data": "https://bcgis.browncountywi.gov/arcgis/rest/services/AddressesAndStructures/AddressesAndStructures/MapServer/30",
+                "website": "https://www.browncountywi.gov/departments/planning-and-land-services/land-information-office/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Brown County",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson"
