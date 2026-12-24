@@ -1,0 +1,171 @@
+{
+    "schema": 2,
+    "coverage": {
+        "US Census": {
+            "geoid": "48423",
+            "name": "Smith County",
+            "state": "Texas"
+        },
+        "country": "us",
+        "state": "tx",
+        "county": "Smith",
+        "geometry": {
+            "type": "Point",
+            "coordinates": [
+                -95.27,
+                32.38
+            ]
+        }
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Address_Points/FeatureServer/0",
+                "website": "https://opendata.smithcountymapsite.org",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://opendata.smithcountymapsite.org",
+                    "text": "Utilize this data however you need to make a better, more informed Smith County, Texas.",
+                    "attribution": true,
+                    "attribution name": "Smith County 9-1-1 District",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": [
+                        "Add_Number",
+                        "AddNum_Suf"
+                    ],
+                    "street": [
+                        "St_PreMod",
+                        "St_PreDir",
+                        "St_PreTyp",
+                        "St_PreSep",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir",
+                        "St_PosMod"
+                    ],
+                    "unit": "Unit",
+                    "city": "Post_Comm",
+                    "region": "State",
+                    "postcode": "Post_Code",
+                    "id": "SiteAddID"
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Parcels/FeatureServer/0",
+                "website": "https://opendata.smithcountymapsite.org",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://opendata.smithcountymapsite.org",
+                    "text": "Utilize this data however you need to make a better, more informed Smith County, Texas.",
+                    "attribution": true,
+                    "attribution name": "Smith County Appraisal District",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "pid": {
+                        "function": "regexp",
+                        "field": "PIN",
+                        "pattern": "^(R[0-9]+)$"
+                    }
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Road_Centerline/FeatureServer/0",
+                "website": "https://opendata.smithcountymapsite.org",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://opendata.smithcountymapsite.org",
+                    "text": "Utilize this data however you need to make a better, more informed Smith County, Texas.",
+                    "attribution": true,
+                    "attribution name": "Smith County 9-1-1 District",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "id": "RCL_NGUID",
+                    "name": "FullName",
+                    "oneway": {
+                        "function": "map",
+                        "field": "OneWay",
+                        "mapping": {
+                            "FT": "yes",
+                            "TF": "reverse",
+                            "B": "no"
+                        },
+                        "else": "no"
+                    },
+                    "speed": {
+                        "function": "mph_to_kph",
+                        "field": "SpeedLimit"
+                    },
+                    "classification": {
+                        "function": "map",
+                        "field": "RoadClass",
+                        "mapping": {
+                            "Freeway": "motorway",
+                            "Ramp": "motorway_link",
+                            "Highway": "primary",
+                            "Major Arterial": "secondary",
+                            "Minor Arterial": "tertiary",
+                            "Collector": "tertiary",
+                            "Connector": "tertiary",
+                            "Local": "residential",
+                            "Service": "service",
+                            "Alley": "service"
+                        },
+                        "else": "unclassified"
+                    },
+                    "surface": {
+                        "function": "map",
+                        "field": "Surface",
+                        "mapping": {
+                            "Asphalt": "paved",
+                            "Concrete": "paved",
+                            "Brick": "paved"
+                        }
+                    },
+                    "addr_from_left": "FromAddr_L",
+                    "addr_to_left": "ToAddr_L",
+                    "addr_from_right": "FromAddr_R",
+                    "addr_to_right": "ToAddr_R",
+                    "zip_left": "PostCode_L",
+                    "zip_right": "PostCode_R"
+                }
+            }
+        ],
+        "buildings": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/KgTmADyzXWOLUPKd/arcgis/rest/services/Building_Footprint/FeatureServer/0",
+                "website": "https://opendata.smithcountymapsite.org",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://opendata.smithcountymapsite.org",
+                    "text": "Utilize this data however you need to make a better, more informed Smith County, Texas.",
+                    "attribution": true,
+                    "attribution name": "Smith County, Texas",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "STATUS <> 'Removed'"
+                }
+            }
+        ]
+    }
+}
