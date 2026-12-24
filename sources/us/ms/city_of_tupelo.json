@@ -1,0 +1,68 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "2874840",
+            "name": "Tupelo city",
+            "state": "Mississippi"
+        },
+        "country": "us",
+        "state": "ms",
+        "city": "Tupelo",
+        "geometry": {
+            "type": "Point",
+            "coordinates": [
+                -88.7318167,
+                34.269142
+            ]
+        }
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://services1.arcgis.com/K2lG4DOeDaa3nZkf/arcgis/rest/services/OpenData_Address_Points/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=f6c6199912aa4178bcddafa51f300216",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "City of Tupelo Engineering & GIS Division of Department of Development Services, Lee County E-911",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "ST_NMBR",
+                        "pattern": "^\\s*([1-9].*?)\\s*$"
+                    },
+                    "street": {
+                        "function": "chain",
+                        "variable": "full_street",
+                        "functions": [
+                            {
+                                "function": "join",
+                                "fields": [
+                                    "OBJECTID_12",
+                                    "ST_DIR",
+                                    "ST_NAME",
+                                    "ST_TYPE",
+                                    "DIR_SUF"
+                                ],
+                                "separator": " "
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "full_street",
+                                "pattern": "^\\d+(?: <Null>)?\\s*(.*?)(?: <Null>)?$"
+                            }
+                        ]
+                    },
+                    "unit": "UNIT",
+                    "city": "City",
+                    "postcode": "ZipCode"
+                }
+            }
+        ]
+    }
+}
