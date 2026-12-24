@@ -24,34 +24,40 @@
                 "conform": {
                     "format": "shapefile",
                     "number": {
-                      "function": "regexp",
-                      "field": "ADDRESS",
-                      "pattern": "(?P<description>[^\\n]*\\n)?(?P<number>\\d+\\w*-?\\d*\\w*) +(?P<street>[\\w ]+)\\n(?P<city>[\\w ]*) +(?P<state>\\w*) +(?P<postcode>[0-9]{4})$",
-                      "replace": "$number"
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^(?:[^\\r\\n]*[\\r\\n]+)*?(?:(\\w+)/)?(\\d+\\w*(?:-\\d+\\w*)?) +([^\\r\\n]+)[\\r\\n]+([^\\r\\n]+?) +([A-Z]{2,3}) +([0-9]{4})$",
+                        "replace": "$2"
                     },
                     "street": {
-                      "function": "regexp",
-                      "field": "ADDRESS",
-                      "pattern": "(?P<description>[^\\n]*\\n)?(?P<number>\\d+\\w*-?\\d*\\w*) +(?P<street>[\\w ]+)\\n(?P<city>[\\w ]*) +(?P<state>\\w*) +(?P<postcode>[0-9]{4})$",
-                      "replace": "$street"
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^(?:[^\\r\\n]*[\\r\\n]+)*?(?:(\\w+)/)?(\\d+\\w*(?:-\\d+\\w*)?) +([^\\r\\n]+)[\\r\\n]+([^\\r\\n]+?) +([A-Z]{2,3}) +([0-9]{4})$",
+                        "replace": "$3"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^(?:[^\\r\\n]*[\\r\\n]+)*?(?:(\\w+)/)?(\\d+\\w*(?:-\\d+\\w*)?) +([^\\r\\n]+)[\\r\\n]+([^\\r\\n]+?) +([A-Z]{2,3}) +([0-9]{4})$",
+                        "replace": "$1"
                     },
                     "city": {
-                      "function": "regexp",
-                      "field": "ADDRESS",
-                      "pattern": "(?P<description>[^\\n]*\\n)?(?P<number>\\d+\\w*-?\\d*\\w*) +(?P<street>[\\w ]+)\\n(?P<city>[\\w ]*) +(?P<state>\\w*) +(?P<postcode>[0-9]{4})$",
-                      "replace": "$city"
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^(?:[^\\r\\n]*[\\r\\n]+)*?(?:(\\w+)/)?(\\d+\\w*(?:-\\d+\\w*)?) +([^\\r\\n]+)[\\r\\n]+([^\\r\\n]+?) +([A-Z]{2,3}) +([0-9]{4})$",
+                        "replace": "$4"
                     },
                     "region": {
-                      "function": "regexp",
-                      "field": "ADDRESS",
-                      "pattern": "(?P<description>[^\\n]*\\n)?(?P<number>\\d+\\w*-?\\d*\\w*) +(?P<street>[\\w ]+)\\n(?P<city>[\\w ]*) +(?P<state>\\w*) +(?P<postcode>[0-9]{4})$",
-                      "replace": "$state"
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^(?:[^\\r\\n]*[\\r\\n]+)*?(?:(\\w+)/)?(\\d+\\w*(?:-\\d+\\w*)?) +([^\\r\\n]+)[\\r\\n]+([^\\r\\n]+?) +([A-Z]{2,3}) +([0-9]{4})$",
+                        "replace": "$5"
                     },
                     "postcode": {
-                      "function": "regexp",
-                      "field": "ADDRESS",
-                      "pattern": "(?P<description>[^\\n]*\\n)?(?P<number>\\d+\\w*-?\\d*\\w*) +(?P<street>[\\w ]+)\\n(?P<city>[\\w ]*) +(?P<state>\\w*) +(?P<postcode>[0-9]{4})$",
-                      "replace": "$postcode"
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^(?:[^\\r\\n]*[\\r\\n]+)*?(?:(\\w+)/)?(\\d+\\w*(?:-\\d+\\w*)?) +([^\\r\\n]+)[\\r\\n]+([^\\r\\n]+?) +([A-Z]{2,3}) +([0-9]{4})$",
+                        "replace": "$6"
                     }
                 }
             }
