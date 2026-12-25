@@ -1,0 +1,125 @@
+{
+    "schema": 2,
+    "coverage": {
+        "country": "us",
+        "state": "mt",
+        "city": "Bozeman",
+        "US Census": {
+            "geoid": "3008950",
+            "name": "Bozeman city",
+            "state": "Montana"
+        },
+        "geometry": {
+            "type": "Point",
+            "coordinates": [
+                -111.058,
+                45.684
+            ]
+        }
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://gisweb.bozeman.net/arcgis/rest/services/Public/Address_Points_with_Owners/MapServer/0",
+                "website": "https://public-bozeman.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://public-bozeman.opendata.arcgis.com",
+                    "attribution": true,
+                    "attribution name": "City of Bozeman",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "STREET_NUM > 0 AND (ADDRESS_STATUS IS NULL OR ADDRESS_STATUS <> 'I') AND (EXCLUDED_FROM_PUBLIC IS NULL OR EXCLUDED_FROM_PUBLIC <> 'Y')",
+                    "number": {
+                        "function": "regexp",
+                        "field": "LOCATION",
+                        "pattern": "^([0-9]+(?: 1/[24])?)(?![0-9])"
+                    },
+                    "street": [
+                        "STREET_DIRECTION",
+                        "STREET_NAME",
+                        "STREET_SUFIX",
+                        "STREET_DIRECTION_POST"
+                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "STREET_APARTMENT_NUM",
+                        "pattern": "^(?!MASTR$)(.+)$"
+                    },
+                    "postcode": "ZIP_CODE"
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "city",
+                "data": "https://gisweb.bozeman.net/arcgis/rest/services/Open_Data/Parcels/FeatureServer/4",
+                "website": "https://public-bozeman.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://public-bozeman.opendata.arcgis.com",
+                    "attribution": true,
+                    "attribution name": "City of Bozeman",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "pid": {
+                        "function": "regexp",
+                        "field": "Name",
+                        "pattern": "^(?!Pending$)(.+)$"
+                    }
+                }
+            }
+        ],
+        "buildings": [
+            {
+                "name": "city",
+                "data": "https://gisweb.bozeman.net/arcgis/rest/services/Open_Data/Buildings/FeatureServer/5",
+                "website": "https://public-bozeman.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://public-bozeman.opendata.arcgis.com",
+                    "attribution": true,
+                    "attribution name": "City of Bozeman",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson"
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "city",
+                "data": "https://gisweb.bozeman.net/arcgis/rest/services/Open_Data/Roads/FeatureServer/2",
+                "website": "https://public-bozeman.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://public-bozeman.opendata.arcgis.com",
+                    "attribution": true,
+                    "attribution name": "City of Bozeman",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "name": [
+                        "DIRPRE",
+                        "ROADNAME",
+                        "ROADTYPE",
+                        "DIRSUF"
+                    ],
+                    "addr_from_left": "FRADDL",
+                    "addr_to_left": "TOADDL",
+                    "addr_from_right": "FRADDR",
+                    "addr_to_right": "TOADDR",
+                    "zip_left": "PostCode_L",
+                    "zip_right": "PostCode_R"
+                }
+            }
+        ]
+    }
+}
