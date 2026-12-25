@@ -14,34 +14,51 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.1stdistrict.org/arcgis/rest/services/Hand/handmapnet/FeatureServer/4",
+                "data": "https://www.1stdistrict.org/arcgis/rest/services/Hand/handmapnetpro/FeatureServer/5",
+                "website": "https://www.1stdistrict.org/",
                 "protocol": "ESRI",
                 "conform": {
-                    "number": {
-                        "function": "prefixed_number",
-                        "field": "PROPERTY_A"
+                    "format": "geojson",
+                    "number": "HNO",
+                    "street": "STREET",
+                    "unit": {
+                        "function": "regexp",
+                        "field": "UNIT",
+                        "pattern": "^(?!N/A$)(.*)$"
                     },
-                    "street": {
-                        "function": "postfixed_street",
-                        "field": "PROPERTY_A"
-                    },
-                    "format": "geojson"
+                    "city": "MSAGCommunity",
+                    "postcode": "ZIPCODE"
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Hand County, SD / First District Association of Local Governments",
+                    "presumed": true
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://www.1stdistrict.org/arcgis/rest/services/Hand/handmapnet/FeatureServer/4",
+                "data": "https://www.1stdistrict.org/arcgis/rest/services/Hand/handmapnetpro/FeatureServer/7",
+                "website": "https://www.1stdistrict.org/",
                 "protocol": "ESRI",
                 "conform": {
+                    "format": "geojson",
+                    "pid": {
+                        "function": "regexp",
+                        "field": "RECORD",
+                        "pattern": "^(\\d+)$"
+                    },
                     "owners": [
                         {
                             "name": "OWNER_NAME"
                         }
-                    ],
-                    "pid": "RECORD",
-                    "format": "geojson"
+                    ]
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Hand County, SD / First District Association of Local Governments",
+                    "presumed": true
                 }
             }
         ]
