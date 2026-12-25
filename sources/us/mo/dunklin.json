@@ -1,0 +1,62 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "29069",
+            "name": "Dunklin County",
+            "state": "Missouri"
+        },
+        "country": "us",
+        "state": "mo",
+        "county": "Dunklin"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services3.arcgis.com/4YDNe1fbBW9TMNTu/arcgis/rest/services/Dunklin_County_MO/FeatureServer/0",
+                "website": "https://dunklincounty.gov/dunklin-county-911/",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Dunklin County 911",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "id": "NGUID_SITE",
+                    "filter": "STRUCTURE_NUM > 0",
+                    "number": ["STRUCTURE_NUM", "STRUCTURE_SUF"],
+                    "street": "COMP_STR_NAME",
+                    "unit": "UNIT_DESIG",
+                    "city": "POSTAL_COMM",
+                    "region": "STATE",
+                    "postcode": "ZIP"
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "county",
+                "data": "https://services3.arcgis.com/4YDNe1fbBW9TMNTu/arcgis/rest/services/Dunklin_County_MO/FeatureServer/6",
+                "website": "https://dunklincounty.gov/dunklin-county-911/",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Dunklin County 911",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "name": "COMP_STR_NAME",
+                    "addr_from_left": "LEFT_FROM",
+                    "addr_to_left": "LEFT_TO",
+                    "addr_from_right": "RIGHT_FROM",
+                    "addr_to_right": "RIGHT_TO",
+                    "zip_left": "ZIP_L",
+                    "zip_right": "ZIP_R"
+                }
+            }
+        ]
+    }
+}
