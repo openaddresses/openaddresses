@@ -14,18 +14,24 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://services.arcgis.com/4YineAQdtmx0tv46/ArcGIS/rest/services/SchuylerILFeatures/FeatureServer/5",
+                "data": "https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0",
+                "website": "https://www.schuylercounty.org/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Schuyler County, IL",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "number": {
                         "function": "regexp",
-                        "field": "GIS_Site_Address",
+                        "field": "site_address",
                         "pattern": "^([0-9]+)"
                     },
                     "street": {
                         "function": "regexp",
-                        "field": "GIS_Site_Address",
-                        "pattern": "^(?:[0-9]+ )(.*)",
+                        "field": "site_address",
+                        "pattern": "^(?:[0-9]+ +)(.*)",
                         "replace": "$1"
                     },
                     "city": {
@@ -46,6 +52,7 @@
                         "pattern": "^.*(\\d{5}).*$",
                         "replace": "$1"
                     },
+                    "filter": "site_address LIKE '1%' OR site_address LIKE '2%' OR site_address LIKE '3%' OR site_address LIKE '4%' OR site_address LIKE '5%' OR site_address LIKE '6%' OR site_address LIKE '7%' OR site_address LIKE '8%' OR site_address LIKE '9%'",
                     "format": "geojson"
                 }
             }
@@ -53,7 +60,13 @@
         "parcels": [
             {
                 "name": "county",
-                "data": "https://services.arcgis.com/4YineAQdtmx0tv46/ArcGIS/rest/services/SchuylerILFeatures/FeatureServer/5",
+                "data": "https://services9.arcgis.com/6WBCrIMyoycGocqb/arcgis/rest/services/Parcel_Schuyler3/FeatureServer/0",
+                "website": "https://www.schuylercounty.org/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Schuyler County, IL",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "pid": "PIN",
