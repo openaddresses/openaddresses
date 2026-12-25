@@ -50,12 +50,18 @@
         "centerlines": [
             {
                 "name": "county",
-                "data": "https://gis.calhouncounty.org/arcgis/rest/services/Parcel_Viewer_IPV/MapServer/81",
+                "data": "https://gis.calhouncounty.org/arcgis/rest/services/ParcelViewer/MapServer/64",
                 "protocol": "ESRI",
                 "attribution": "Calhoun County",
                 "conform": {
                     "format": "geojson",
-                    "name": "RD_NAME",
+                    "name": [
+                        "PREFIX",
+                        "PRETYPE",
+                        "RD_NAME",
+                        "TYPE",
+                        "SUFFIX"
+                    ],
                     "addr_from_left": "L_F_ADD",
                     "addr_to_left": "L_T_ADD",
                     "addr_from_right": "R_F_ADD",
