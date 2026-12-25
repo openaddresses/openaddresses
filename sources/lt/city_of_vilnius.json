@@ -3,8 +3,8 @@
         "geometry": {
             "type": "Point",
             "coordinates": [
-                -115.57,
-                51.18
+                25.28,
+                54.69
             ]
         },
         "country": "lt",
@@ -15,25 +15,31 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://zemelapiai.vplanas.lt/arcgis/rest/services/Open_Data/Adresiniai_taskai_OD/MapServer/0",
-                "website": "https://gis.opendata.lt/datasets/b800f4ef613a407fb038aa092c7c36a1_0?geometry=24.131%2C54.568%2C26.108%2C54.806",
+                "data": "https://opencity.idvilnius.lt/server/rest/services/Hosted/Adresai/FeatureServer/0",
+                "website": "https://opendata.vilnius.lt/datasets/4af478185e8843ed92b9e4435cdeaab1_0/about",
                 "note": {
-                    "description": "addresses can contain the neighbourhood name in parentheses",
+                    "description": "street names of Grigiškės carry the neighbourhood name in parentheses, which the conform strips",
                     "examples": [
-                        "Sklandytojų g.(Grigiškės)",
-                        "P. Žadeikos g."
+                        "Liepų g. (Grigiškės)",
+                        "Karelų g."
                     ]
                 },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": "NAMO_NR",
+                    "number": "houseno",
                     "street": {
                         "function": "regexp",
-                        "field": "PAV",
-                        "pattern": "^([^\\(]+)"
+                        "field": "street",
+                        "pattern": "^([^\\(]*[^\\( ])"
                     },
-                    "unit": "NAMO_R"
+                    "city": "place"
+                },
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=2fe2f059a0d140ffa228ae9605e75d73",
+                    "attribution": true,
+                    "attribution name": "Vilniaus miesto savivaldybė",
+                    "presumed": true
                 }
             }
         ]
