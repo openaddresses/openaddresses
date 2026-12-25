@@ -206,6 +206,8 @@ If `Content-Type: text/html` is returned, the link is broken — find the correc
 
 ### Step 6 — Classify the License (do this before writing the conform)
 
+**Judge only the terms that apply to the GIS data** (ArcGIS item `licenseInfo`, service description and copyright text, open-data portal terms, GIS data policy or data-sharing agreement). A locality's general website terms, acceptable use policy, footer copyright or disclaimer do not count: don't quote them as the license and don't flag a PR for a maintainer because of them.
+
 The `license` field is the most commonly skipped or guessed field in this repo — most source entries have no `license` field at all, and of the ones that do, almost none mark `presumed: true` even though many were clearly inferred rather than verified. **Do not guess, and do not assert a license you haven't actually read.** An absent `license` field is honest; a fabricated or over-confident one is not, and misclassifying a license (e.g. missing a no-redistribution clause) can create real legal exposure for downstream users of the data.
 
 Follow this in order, and stop as soon as you have a verified answer:
