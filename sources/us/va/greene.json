@@ -14,28 +14,48 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/VA/GreeneCo_WebGIS/MapServer/0",
+                "data": "https://services5.arcgis.com/OWz71YRmWgyfluIY/arcgis/rest/services/Address/FeatureServer/0",
+                "website": "https://www.webgis.net/va/Greene/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Greene County, VA",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "unit": [
-                        "UNITTYPE",
-                        "UNITID"
-                    ],
                     "number": [
-                        "AddNum_Pre",
                         "Add_Number",
                         "AddNum_Suf"
                     ],
-                    "street": "FULLNAME",
-                    "city": "MUNICIPALITY"
+                    "street": [
+                        "LSt_PreDir",
+                        "LSt_Name",
+                        "LSt_Type",
+                        "LSt_PosDir"
+                    ],
+                    "unit": "Unit",
+                    "city": {
+                        "function": "first_non_empty",
+                        "fields": [
+                            "Post_Comm",
+                            "MSAGComm"
+                        ]
+                    },
+                    "postcode": "Post_Code"
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/VA/GreeneCo_WebGIS/MapServer/1",
+                "data": "https://services5.arcgis.com/OWz71YRmWgyfluIY/arcgis/rest/services/Parcels/FeatureServer/0",
+                "website": "https://www.webgis.net/va/Greene/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Greene County, VA",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
@@ -46,7 +66,13 @@
         "buildings": [
             {
                 "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/VA/GreeneCo_WebGIS/MapServer/14",
+                "data": "https://services5.arcgis.com/OWz71YRmWgyfluIY/arcgis/rest/services/Building_Footprints/FeatureServer/0",
+                "website": "https://www.webgis.net/va/Greene/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Greene County, VA",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson"
