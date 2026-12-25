@@ -14,7 +14,13 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.pagis.org/arcgis/rest/services/MAPS/BaseMap/MapServer/20",
+                "data": "https://services1.arcgis.com/wuUHGjgeUTzbEp4y/arcgis/rest/services/PAGIS_BO_BPADD_SCADD_Parcels/FeatureServer/6",
+                "website": "https://www.pagis.org/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "PAgis",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
@@ -27,7 +33,20 @@
                         "SUFFIX"
                     ],
                     "unit": "UNIT",
-                    "city": "CITYNAME",
+                    "city": {
+                        "function": "map",
+                        "field": "CITYCODE",
+                        "mapping": {
+                            "1": "Little Rock",
+                            "2": "Cammack Village",
+                            "4": "Wrightsville",
+                            "5": "North Little Rock",
+                            "6": "Sherwood",
+                            "7": "Jacksonville",
+                            "8": "Maumelle",
+                            "9": "Alexander"
+                        }
+                    },
                     "postcode": "ZIP"
                 }
             }
@@ -58,7 +77,13 @@
         "buildings": [
             {
                 "name": "county",
-                "data": "https://www.pagis.org/arcgis/rest/services/MAPS/BaseMap/MapServer/21",
+                "data": "https://services1.arcgis.com/wuUHGjgeUTzbEp4y/arcgis/rest/services/PAGIS_BO_BPADD_SCADD_Parcels/FeatureServer/35",
+                "website": "https://www.pagis.org/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "PAgis",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson"
