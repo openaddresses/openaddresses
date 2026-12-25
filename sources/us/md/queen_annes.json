@@ -14,26 +14,47 @@
         "addresses": [
             {
                 "name": "county",
-                "website": "https://open-data-qac.hub.arcgis.com/datasets/QAC::address-points/about",
-                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Address_Points/FeatureServer/0",
+                "website": "https://open-data-qac.hub.arcgis.com/datasets/c07964a244bf47dd8eac63c78b897ee6",
+                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Site_Structure_Address_Points/FeatureServer/0",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=c07964a244bf47dd8eac63c78b897ee6",
+                    "attribution": true,
+                    "attribution name": "Queen Anne's County",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson",
-                    "number": "STRT_ADD",
-                    "street": "STREET",
-                    "unit": "UNIT",
-                    "city": "COMMUNITY",
-                    "region": "STATE",
-                    "postcode": "ZIP"
+                    "filter": "Add_Number > 0",
+                    "number": [
+                        "Add_Number",
+                        "AddNum_Suf"
+                    ],
+                    "street": [
+                        "St_PreDir",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir"
+                    ],
+                    "unit": "Unit",
+                    "city": "Post_Comm",
+                    "region": "State",
+                    "postcode": "Post_Code"
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "website": "https://open-data-qac.hub.arcgis.com/datasets/QAC::polygons/about",
-                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Polygons/FeatureServer/0",
+                "website": "https://open-data-qac.hub.arcgis.com/datasets/8ebae22f5d08430db38442ffd7b78216",
+                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Parcel_Polygons/FeatureServer/25",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=8ebae22f5d08430db38442ffd7b78216",
+                    "attribution": true,
+                    "attribution name": "Queen Anne's County",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson",
                     "pid": "ACCTID",
@@ -58,11 +79,77 @@
         "buildings": [
             {
                 "name": "county",
-                "website": "https://open-data-qac.hub.arcgis.com/datasets/QAC::buildings/about",
-                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Buildings/FeatureServer/0",
+                "website": "https://open-data-qac.hub.arcgis.com/datasets/c554de6815134f4180646c9d667776d6",
+                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Buildings_-_Addressable/FeatureServer/9",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=c554de6815134f4180646c9d667776d6",
+                    "attribution": true,
+                    "attribution name": "Queen Anne's County",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "TYPE NOT IN ('NO STRUCTURE','RETIRED')"
+                }
+            },
+            {
+                "name": "county_nonaddressable",
+                "website": "https://open-data-qac.hub.arcgis.com/datasets/cd8bf8c33fb0456ba20ae47db587d2fd",
+                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Buildings_-_Nonaddressable/FeatureServer/10",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=cd8bf8c33fb0456ba20ae47db587d2fd",
+                    "attribution": true,
+                    "attribution name": "Queen Anne's County",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson"
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "county",
+                "website": "https://open-data-qac.hub.arcgis.com/datasets/21afc93329f74fddbcbe6ded0d6c2f7d",
+                "data": "https://services5.arcgis.com/C97Ug2An2cCjc1ox/arcgis/rest/services/Centerlines/FeatureServer/7",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=21afc93329f74fddbcbe6ded0d6c2f7d",
+                    "attribution": true,
+                    "attribution name": "Queen Anne's County",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "id": "rcl_nguid",
+                    "name": [
+                        "st_predir",
+                        "st_pretyp",
+                        "st_name",
+                        "st_postyp",
+                        "st_posdir"
+                    ],
+                    "oneway": {
+                        "function": "map",
+                        "field": "oneway",
+                        "mapping": {
+                            "FT": "yes",
+                            "TF": "reverse",
+                            "B": "no"
+                        }
+                    },
+                    "speed": {
+                        "function": "mph_to_kph",
+                        "field": "speedlimit"
+                    },
+                    "addr_from_left": "fromaddr_l",
+                    "addr_to_left": "toaddr_l",
+                    "addr_from_right": "fromaddr_r",
+                    "addr_to_right": "toaddr_r",
+                    "zip_left": "postcode_l",
+                    "zip_right": "postcode_r"
                 }
             }
         ]
