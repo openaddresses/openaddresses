@@ -25,18 +25,20 @@
         "centerlines": [
             {
                 "name": "county",
-                "data": "https://gis.co.le-sueur.mn.us/server/rest/services/Road_Centerlines/FeatureServer/0",
-                "protocol": "ESRI",
+                "data": "https://www.lesueurcounty.gov/DocumentCenter/View/5628/Roads",
+                "website": "https://www.lesueurcounty.gov/646/GIS-Data",
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
+                    "format": "shapefile",
                     "name": {
                         "function": "join",
                         "fields": [
-                            "Street_Pre_Dir",
-                            "Street_Prefix",
-                            "Street_Name",
-                            "Street_Type",
-                            "Street_Post_Dir"
+                            "Street_P_1",
+                            "Street_P_2",
+                            "Street_Nam",
+                            "Street_Typ",
+                            "Street_Pos"
                         ],
                         "separator": " "
                     },
@@ -44,6 +46,12 @@
                     "addr_to_left": "TOLEFT",
                     "addr_from_right": "FROMRIGHT",
                     "addr_to_right": "TORIGHT"
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Le Sueur County GIS Department",
+                    "presumed": true,
+                    "remarks": "https://www.lesueurcounty.gov/646/GIS-Data"
                 }
             }
         ],
