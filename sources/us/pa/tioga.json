@@ -14,7 +14,7 @@
         "addresses": [
             {
                 "name": "county",
-                "website": "https://www.tiogacountypa.us/Departments/GIS/Pages/GIS.aspx",
+                "website": "https://www.tiogacountypa.us/departments/gis",
                 "contact": {
                     "name": "Scott Zubek",
                     "title": "GIS Director",
@@ -22,22 +22,74 @@
                     "email": "szubek@tiogacountypa.us",
                     "address": "118 Main St, Wellsboro, PA 16901"
                 },
-                "data": "https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/13_Structure_Location_Points_HST/MapServer/0",
+                "data": "https://tiogagis.tiogacountypa.us/arcgis2017/rest/services/01_Parcel_Fabric_CAMA_Lines_REG/MapServer/0",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "id": "STRU_NUM",
-                    "number": [
-                        "HSENUMBER",
-                        "ADDEXT"
-                    ],
-                    "street": [
-                        "PREFIXDIR",
-                        "STREETNAME",
-                        "STREETSUF",
-                        "POSTDIR"
-                    ],
-                    "city": "STRUMUNI"
+                    "id": "PARCELID",
+                    "number": "ST_NUM",
+                    "street": "ST_NAME",
+                    "city": {
+                        "function": "chain",
+                        "variable": "muni_code",
+                        "functions": [
+                            {
+                                "function": "regexp",
+                                "field": "PARCELID",
+                                "pattern": "^([0-9]{2})-"
+                            },
+                            {
+                                "function": "map",
+                                "field": "oa:muni_code",
+                                "mapping": {
+                                    "01": "BLOSS TWP",
+                                    "02": "BLOSSBURG BORO",
+                                    "03": "BROOKFIELD TWP",
+                                    "04": "CHARLESTON TWP",
+                                    "05": "CHATHAM TWP",
+                                    "06": "CLYMER TWP",
+                                    "07": "COVINGTON TWP",
+                                    "08": "DEERFIELD TWP",
+                                    "09": "DELMAR TWP",
+                                    "10": "DUNCAN TWP",
+                                    "11": "ELK TWP",
+                                    "13": "ELKLAND BORO",
+                                    "14": "FARMINGTON TWP",
+                                    "15": "GAINES TWP",
+                                    "16": "HAMILTON TWP",
+                                    "17": "JACKSON TWP",
+                                    "18": "KNOXVILLE BORO",
+                                    "19": "LAWRENCE TWP",
+                                    "20": "LAWRENCEVILLE BORO",
+                                    "21": "LIBERTY TWP",
+                                    "22": "LIBERTY BORO",
+                                    "23": "MANSFIELD BORO",
+                                    "24": "MIDDLEBURY TWP",
+                                    "25": "MORRIS TWP",
+                                    "26": "NELSON TWP",
+                                    "27": "OSCEOLA TWP",
+                                    "28": "PUTNAM TWP",
+                                    "29": "RICHMOND TWP",
+                                    "30": "ROSEVILLE BORO",
+                                    "31": "RUTLAND TWP",
+                                    "32": "SHIPPEN TWP",
+                                    "33": "SULLIVAN TWP",
+                                    "34": "TIOGA TWP",
+                                    "35": "TIOGA BORO",
+                                    "36": "UNION TWP",
+                                    "37": "WARD TWP",
+                                    "39": "WELLSBORO BORO",
+                                    "40": "WESTFIELD TWP",
+                                    "41": "WESTFIELD BORO"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Tioga County GIS Department",
+                    "presumed": true
                 }
             }
         ]
