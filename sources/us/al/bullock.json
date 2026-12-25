@@ -14,35 +14,36 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://web5.kcsgis.com/kcsgis/rest/services/Bullock/Public/MapServer/32",
+                "data": "https://web6.kcsgis.com/kcsgis/rest/services/Bullock/Bullock_Viewer/MapServer/1",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": "StreetNo",
-                    "street": [
-                        "StreetName",
-                        "StreetDirection",
-                        "Address2"
-                    ],
-                    "postcode": "ZIPCODE"
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "Address"
+                    },
+                    "street": {
+                        "function": "postfixed_street",
+                        "field": "Address"
+                    }
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://web5.kcsgis.com/kcsgis/rest/services/Bullock/Public/MapServer/32",
+                "data": "https://web6.kcsgis.com/kcsgis/rest/services/Bullock/Bullock_Viewer/MapServer/0",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "pid": "PARCEL_NUM"
+                    "pid": "PID"
                 }
             }
         ],
         "buildings": [
             {
                 "name": "county",
-                "data": "https://web5.kcsgis.com/kcsgis/rest/services/Bullock/Public/MapServer/29",
+                "data": "https://web6.kcsgis.com/kcsgis/rest/services/Bullock/Bullock_Viewer/MapServer/36",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson"
