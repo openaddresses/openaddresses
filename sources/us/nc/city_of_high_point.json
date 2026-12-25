@@ -1,0 +1,49 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "3731400",
+            "name": "High Point city",
+            "state": "North Carolina"
+        },
+        "country": "us",
+        "state": "nc",
+        "city": "High Point"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://gisentapp01.highpointnc.gov/server/rest/services/Addresses/MapServer/0",
+                "protocol": "ESRI",
+                "website": "https://www.highpointnc.gov/449/Geographic-Information-Service-GIS",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=9392e78d439747f9a050766779d51621",
+                    "text": "CC BY",
+                    "attribution": true,
+                    "attribution name": "City of High Point",
+                    "share-alike": false,
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "NUMBER1",
+                    "street": [
+                        "PRE_DIR",
+                        "STREET_NAME",
+                        "STREET_TYPE",
+                        "SUF_DIR"
+                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "NUMBER_SUF",
+                        "pattern": "^(?!NEAR$)(.*)$"
+                    },
+                    "city": "CITY_ZIP",
+                    "region": "STATE",
+                    "postcode": "ZIP"
+                }
+            }
+        ]
+    }
+}

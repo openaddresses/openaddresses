@@ -22,21 +22,28 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://services.arcgis.com/IBwZaktrBtZuqQmg/ArcGIS/rest/services/Address_Points/FeatureServer/0",
-                "website": "https://sunnyvale-geohub-cityofsunnyvale.hub.arcgis.com/datasets/0975c44d98b645cfb04f3daae9d1e6da_0/about",
+                "data": "https://services.arcgis.com/IBwZaktrBtZuqQmg/ArcGIS/rest/services/Property_Layer/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=bd0cc0c2dd224436a3ad7bffa7d0d645",
                 "attribution": "City of Sunnyvale",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "id": "AddressID",
-                    "number": "Number_",
-                    "street": [
-                        "Direction",
-                        "Name",
-                        "Type_"
+                    "id": "APN",
+                    "number": [
+                        "SiteNumber",
+                        "SiteNumberSuffix"
                     ],
-                    "unit": "Apt",
-                    "postcode": "ZipCode"
+                    "street": [
+                        "SiteStreetDirection",
+                        "SiteStreet",
+                        "SiteStreetType"
+                    ],
+                    "unit": "SiteApt",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "SiteZip",
+                        "pattern": "^(\\d{5})"
+                    }
                 }
             }
         ],
