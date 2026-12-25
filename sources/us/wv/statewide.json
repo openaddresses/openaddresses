@@ -31,6 +31,31 @@
                     "region": "State",
                     "postcode": "Zip"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0",
+                "website": "https://www.dhsem.wv.gov/Operations/Pages/Statewide-Addressing-and-Mapping.aspx",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "FullPhysicalAddress",
+                        "pattern": "^(\\d+)\\s"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "FullPhysicalAddress",
+                        "pattern": "^\\d+\\s+(?:(.+\\b(?:RD|ROAD|ST|STREET|AVE|AVENUE|DR|DRIVE|LN|LANE|WAY|CIR|CIRCLE|CT|COURT|TRL|TRAIL|PL|PLACE|HWY|HIGHWAY|RT|ROUTE|PIKE|BLVD|TER|TERR|ALY|LOOP|EXT|HTS|HGTS|RDG|HOLW|HOLLOW|BTM|FRK|FK|PKWY|XING|SQ|VW|ESTS)\\.?(?:\\s+\\d+)?(?:\\s+[NSEW]{1,2})?)\\s+(?:[A-Z][A-Z.' -]*\\s+)?\\d{5}(?:\\s\\d{4})?|(.+?)(?:\\s+\\d{5}(?:\\s\\d{4})?)?(?:\\s+#)?)\\s*$"
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "FullPhysicalAddress",
+                        "pattern": "\\s(\\d{5})(?:\\s\\d{4})?\\s*$"
+                    },
+                    "filter": "FullPhysicalAddress LIKE '[1-9] [A-Z0-9]%' OR FullPhysicalAddress LIKE '[1-9][0-9] [A-Z0-9]%' OR FullPhysicalAddress LIKE '[1-9][0-9][0-9] [A-Z0-9]%' OR FullPhysicalAddress LIKE '[1-9][0-9][0-9][0-9] [A-Z0-9]%' OR FullPhysicalAddress LIKE '[1-9][0-9][0-9][0-9][0-9] [A-Z0-9]%'"
+                }
             }
         ],
         "parcels": [

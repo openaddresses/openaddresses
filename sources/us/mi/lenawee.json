@@ -1,0 +1,40 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "26091",
+            "name": "Lenawee County",
+            "state": "Michigan"
+        },
+        "country": "us",
+        "state": "mi",
+        "county": "Lenawee"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Address_Points_Public/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Lenawee County",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "filter": "Address_Number > 0 AND Place_Type NOT LIKE 'Former%' AND Place_Type NOT IN ('Possible Former Address', 'Poss Del')",
+                    "id": "Site_NENA_Globally_Unique_ID",
+                    "number": "Address_Number",
+                    "street": "Full_Street_Name",
+                    "unit": [
+                        "Unit_Type",
+                        "Unit"
+                    ],
+                    "city": "Postal_Community_Name",
+                    "postcode": "Postal_Code"
+                }
+            }
+        ]
+    }
+}

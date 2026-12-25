@@ -1,0 +1,38 @@
+{
+    "schema": 2,
+    "coverage": {
+        "country": "us",
+        "state": "ca",
+        "city": "Orland",
+        "US Census": {
+            "geoid": "0654274",
+            "name": "Orland",
+            "state": "California"
+        }
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://nspdcwebsrv.csuchico.edu/nspdcarcsrv01/rest/services/City_of_Orland/ORLAND_WEBMAP_PLANNING/MapServer/1",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "City of Orland",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "FULL_ADDR"
+                    },
+                    "street": {
+                        "function": "postfixed_street",
+                        "field": "FULL_ADDR"
+                    }
+                }
+            }
+        ]
+    }
+}

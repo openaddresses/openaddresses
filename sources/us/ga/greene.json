@@ -1,0 +1,43 @@
+{
+    "schema": 2,
+    "coverage": {
+        "country": "us",
+        "state": "ga",
+        "county": "Greene",
+        "US Census": {
+            "geoid": "13133",
+            "name": "Greene County",
+            "state": "Georgia"
+        }
+    },
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services7.arcgis.com/QbbsWI5nIfBp4cMB/arcgis/rest/services/Greene_County_Address_Points_view/FeatureServer/0",
+                "website": "https://www.greenecountyga.gov/",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Greene County, GA",
+                    "presumed": true,
+                    "remarks": "https://www.greenecountyga.gov/"
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "HOUSE_NO",
+                    "street": "FULL_NAME",
+                    "unit": "ADR_SUB_NO",
+                    "city": {
+                        "function": "regexp",
+                        "field": "COMMUNITY",
+                        "pattern": "^\\s*(.*?)\\s*$",
+                        "replace": "$1"
+                    },
+                    "postcode": "ZIP_CODE",
+                    "filter": "(ADD_STATUS IS NULL OR ADD_STATUS NOT IN ('Inactive','Unknown')) AND HOUSE_NO > 0 AND FULL_NAME NOT LIKE '% COUNTY'"
+                }
+            }
+        ]
+    }
+}

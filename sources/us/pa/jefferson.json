@@ -1,0 +1,58 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "42065",
+            "name": "Jefferson County",
+            "state": "Pennsylvania"
+        },
+        "country": "us",
+        "state": "pa",
+        "county": "Jefferson"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "North Central Pennsylvania Regional Planning and Development Commission",
+                    "presumed": true
+                },
+                "data": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/Jefferson_County_Parcels_View/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "filter": "(AdrLabel LIKE '[1-9] %' OR AdrLabel LIKE '[1-9][0-9] %' OR AdrLabel LIKE '[1-9][0-9][0-9] %' OR AdrLabel LIKE '[1-9][0-9][0-9][0-9] %' OR AdrLabel LIKE '[1-9][0-9][0-9][0-9][0-9] %') AND AdrLabel NOT LIKE '%[&,]%' AND AdrLabel LIKE '%[A-Z]%'",
+                    "number": {
+                        "function": "regexp",
+                        "field": "AdrLabel",
+                        "pattern": "^\\s*(\\d+(?: 1/2)?)(?:(?:\\s+|\\s*-\\s*)\\d+(?: 1/2)?)*\\s+\\d*[A-Z][^&,]*$"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "AdrLabel",
+                        "pattern": "^\\s*\\d+(?: 1/2)?(?:(?:\\s+|\\s*-\\s*)\\d+(?: 1/2)?)*\\s+(\\d*[A-Z][^&,]*?)(?:\\s+(?:SUITES?|STE|APTS?|REAR)\\b.*)?\\s*$"
+                    }
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "county",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "North Central Pennsylvania Regional Planning and Development Commission",
+                    "presumed": true
+                },
+                "data": "https://services1.arcgis.com/qXvbYftT9ld1YWzi/arcgis/rest/services/Jefferson_County_Parcels_View/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "pid": "ParcelId",
+                    "filter": "ParcelId IS NOT NULL AND ParcelId <> '' AND ParcelId <> ' '"
+                }
+            }
+        ]
+    }
+}

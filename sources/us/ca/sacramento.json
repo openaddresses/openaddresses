@@ -70,12 +70,19 @@
         "centerlines": [
             {
                 "name": "county",
-                "data": "https://mapservices.gis.saccounty.net/arcgis/rest/services/BASE_MAP_LABELS/MapServer/7",
+                "data": "https://services1.arcgis.com/5NARefyPVtAeuJPU/arcgis/rest/services/Centerlines/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=4a89ce207dc94682bbbfd61f86137dd8",
+                "license": {
+                    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "text": "CC0 1.0",
+                    "attribution": false,
+                    "attribution name": "Sacramento County"
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "id": "UNIQUE_ID",
-                    "name": "STREETNAME",
+                    "name": "FULLSTREET",
                     "oneway": {
                         "function": "map",
                         "field": "ONEWAY",
@@ -95,6 +102,9 @@
                             "C": "tertiary",
                             "FRONT": "service",
                             "ALLEY": "service",
+                            "PED": "service",
+                            "BIKE": "service",
+                            "TO": "service",
                             "RAMP": "motorway_link"
                         },
                         "else": "residential"

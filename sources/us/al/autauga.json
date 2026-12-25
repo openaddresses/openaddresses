@@ -11,6 +11,69 @@
     },
     "schema": 2,
     "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "website": "https://www.arcgis.com/home/item.html?id=f3b979a2de514f27872ba3df7bff3aae",
+                "data": "https://services.arcgis.com/MnKqAnOKsQTKesd4/arcgis/rest/services/8_5_24_ADDRESSES/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Autauga County",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "NUMBER_",
+                    "street": {
+                        "function": "regexp",
+                        "field": "STREET",
+                        "pattern": "^(.*?)(?:\\s+LOT\\s+\\d+)?$"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "STREET",
+                        "pattern": "(LOT\\s+\\d+)$"
+                    },
+                    "city": {
+                        "function": "map",
+                        "field": "CITY",
+                        "mapping": {
+                            "PRATTVILLE": "PRATTVILLE",
+                            "PRA": "PRATTVILLE",
+                            "PRATT": "PRATTVILLE",
+                            "PRTTVILLE": "PRATTVILLE",
+                            "PRATTVILLEal": "PRATTVILLE",
+                            "DEATSVILLE": "DEATSVILLE",
+                            "MARBURY": "MARBURY",
+                            "MAR": "MARBURY",
+                            "MARURY": "MARBURY",
+                            "AUTAUGAVILLE": "AUTAUGAVILLE",
+                            "AVL": "AUTAUGAVILLE",
+                            "AUTAGAVILLE": "AUTAUGAVILLE",
+                            "BILLINGSLEY": "BILLINGSLEY",
+                            "bILLINGSLEY": "BILLINGSLEY",
+                            "VERBENA": "VERBENA",
+                            "JONES": "JONES",
+                            "PLANTERSVILLE": "PLANTERSVILLE",
+                            "SELMA": "SELMA",
+                            " BILLINGSLEY": "BILLINGSLEY",
+                            " DEATSVILLE": "DEATSVILLE",
+                            " JONES": "JONES",
+                            " MARBURY": "MARBURY",
+                            " PRA": "PRATTVILLE",
+                            " PRATT": "PRATTVILLE",
+                            " PRATTVILLE": "PRATTVILLE"
+                        }
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "ZIP",
+                        "pattern": "^(\\d{5})$"
+                    }
+                }
+            }
+        ],
         "parcels": [
             {
                 "name": "county",

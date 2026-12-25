@@ -38,6 +38,30 @@
                     "district": "COUNTY",
                     "postcode": "ZIP"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://gis.marionfl.org/public/rest/services/General/Parcels/MapServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "SITUS_1",
+                        "pattern": "^\\s*(\\d+)\\s"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "SITUS_1",
+                        "pattern": "^\\s*\\d+\\s+(.+?)(?:\\s+(?:UNIT\\s.*|ALL UNITS))?\\s*$",
+                        "replace": "$1"
+                    },
+                    "unit": {
+                        "function": "postfixed_unit",
+                        "field": "SITUS_1"
+                    },
+                    "filter": "SITUS_1 LIKE '[1-9]%' AND SITUS_1 NOT LIKE '1 %'"
+                }
             }
         ],
         "parcels": [

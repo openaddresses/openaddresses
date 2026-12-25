@@ -91,6 +91,11 @@ instead of a pull request. We’ll determine if the data is suitable for inclusi
 `{layer}.conform`     |     | Optional Object used to find address information in a source. [See below for more details](#conform-object).
 `{layer}.compression` |     | Optional string containing the compression type (either `zip` or `gzip`). Omit if source is not compressed.
 `{layer}.request.headers` |     | Optional object of additional HTTP request headers to send when downloading, nested under `request` so other request settings can be added later. Only applies to `http` and `ESRI` protocols; ignored for `ftp`. Not the same as the CSV [`headers`](#processing-tags) conform tag below. **Do not put credentials or API keys here — this repository is public.**
+`{layer}.skip`        |     | Optional boolean. Set to `true` to stop the layer being processed, e.g. when the data URL is dead or the provider asked us to stop. Add a `note` explaining why.
+`{layer}.frequency`   |     | Optional string giving how often the layer is re-run: `once`, `weekly` or `monthly`. Defaults to `weekly`.
+`{layer}.timeout`     |     | Optional integer: the number of hours the layer may run before it times out. Defaults to `6`.
+`{layer}.year`        |     | Optional year the source data was last updated, as a four-digit integer (e.g. `2026`).
+`{layer}.test`        |     | Optional acceptance tests for the layer's `conform`. [See Acceptance Testing](ATTRIBUTE_FUNCTIONS.md#acceptance-testing).
 
 ```JSON
 "request": {
@@ -282,7 +287,10 @@ Function | Note
 [`remove_prefix`](ATTRIBUTE_FUNCTIONS.md#remove_prefix-and-remove_postfix) | Removes a field value from the beginning of another field value
 [`remove_postfix`](ATTRIBUTE_FUNCTIONS.md#remove_prefix-and-remove_postfix) | Removes a field value from the end of another field value
 [`regexp`](ATTRIBUTE_FUNCTIONS.md#regexp) | Allow regex find and/or replace on a given field. Useful to extract house number/street/city/region, etc. when the source has them in a single field
+[`first_non_empty`](ATTRIBUTE_FUNCTIONS.md#first_non_empty) | Use the first non-empty value from a list of fields. Useful when a record spreads one attribute over several columns.
+[`get`](ATTRIBUTE_FUNCTIONS.md#get) | Pick one value by index when a record contains several fields with the same name (e.g. repeated XML nodes).
 [`chain`](ATTRIBUTE_FUNCTIONS.md#chain) | Combine any number of other attribute functions as a sequence, passing the result of each step to the next
+[`constant`](ATTRIBUTE_FUNCTIONS.md#constant) | Set the same value for every record, e.g. a `city` or `region` the source doesn't provide.
 [`map`](ATTRIBUTE_FUNCTIONS.md#map) | Allow for defining a mapping or lookup from a source value to a target value. Useful when the source values need to be transformed.
 [`mph_to_kph`](ATTRIBUTE_FUNCTIONS.md#mph_to_kph) | Convert a miles-per-hour value to kilometers-per-hour. Useful for the `speed` centerline attribute when the source uses imperial units.
 

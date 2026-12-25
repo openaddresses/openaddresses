@@ -16,16 +16,25 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://services2.arcgis.com/iLWAxhpxafhOza2U/arcgis/rest/services/Geocoded_Civics/FeatureServer/0",
-                "website": "https://data-fredericton.opendata.arcgis.com/datasets/geocoded-civics",
-                "note": "prefixed_number is used for number since the Nbr and Frac_Nbr fields cannot be combined correctly with a single format function (123A vs 123 1/2)",
+                "data": "https://services2.arcgis.com/iLWAxhpxafhOza2U/arcgis/rest/services/Civic_Addresses/FeatureServer/16",
+                "website": "https://data-fredericton.opendata.arcgis.com/datasets/4d21e11723aa44a8a6f63116c1cf7b5c",
+                "license": {
+                    "url": "https://data-fredericton.opendata.arcgis.com/pages/open-data-license",
+                    "text": "Open Government License - City of Fredericton. Contains information licensed under the Open Government License – City of Fredericton.",
+                    "attribution": true,
+                    "attribution name": "City of Fredericton",
+                    "share-alike": false
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": "Nbr",
+                    "number": [
+                        "Nbr",
+                        "Frac_Nbr"
+                    ],
                     "street": [
                         "Street_Nam",
-                        "St_Type"
+                        "English_Ty"
                     ],
                     "unit": "Unit",
                     "city": "CITY_VILLE",

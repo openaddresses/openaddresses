@@ -21,16 +21,23 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://data.norfolk.gov/api/v3/views/jagz-9a37/query.csv?query=SELECT%20%60house_number%60%2C%20%60full_street_name%60%2C%20%60zip_code%60%2C%20%60x_coord%60%20AS%20%60X_Coord%60%2C%20%60y_coord%60%20AS%20%60Y_Coord%60",
+                "data": "https://data.norfolk.gov/resource/jagz-9a37.csv?$select=house_number,full_street_name,zip_code,x_coord,y_coord&$where=address_status%3D%27Active%27&$limit=1000000",
                 "website": "https://data.norfolk.gov/Real-Estate/Norfolk-Master-Address-List/jagz-9a37/about_data",
                 "protocol": "http",
+                "license": {
+                    "url": "https://www.norfolk.gov/DocumentCenter/View/31912",
+                    "text": "City of Norfolk Open Data Policy: published datasets are placed into the public domain, with no restrictions or requirements on their use",
+                    "attribution": false,
+                    "attribution name": "City of Norfolk",
+                    "share-alike": false
+                },
                 "conform": {
                     "format": "csv",
                     "srs": "EPSG:2284",
                     "headers": 1,
                     "skiplines": 1,
-                    "lon": "X_Coord",
-                    "lat": "Y_Coord",
+                    "lon": "x_coord",
+                    "lat": "y_coord",
                     "number": "house_number",
                     "street": "full_street_name",
                     "postcode": "zip_code"

@@ -38,6 +38,37 @@
                     "district": "COUNTY",
                     "postcode": "ZIP"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://gismaps.myescambia.com/arcgis/rest/services/Individual_Layers/parcels/FeatureServer/0",
+                "website": "https://myescambia.com/gis",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "prefixed_number",
+                        "field": "SITEADDR"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "SITEADDR",
+                        "pattern": "^\\s*(?:\\d+(?:[ -]\\d/\\d)?|\\d+-\\d+|\\d+-?[A-Z])\\s+(.+?)(?:\\s+U-\\S+)?\\s*$",
+                        "replace": "$1"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "SITEADDR",
+                        "pattern": "\\sU-(\\S+)\\s*$"
+                    },
+                    "filter": "SITEADDR LIKE '[1-9]%' AND SITEADDR NOT LIKE '% BLK%' AND SITEADDR NOT LIKE '%BEHIND%'"
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Escambia County Property Appraiser",
+                    "presumed": true,
+                    "remarks": "https://myescambia.com/gis"
+                }
             }
         ],
         "parcels": [

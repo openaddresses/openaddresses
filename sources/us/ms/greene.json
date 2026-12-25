@@ -1,0 +1,39 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "28041",
+            "name": "Greene County",
+            "state": "Mississippi"
+        },
+        "country": "us",
+        "state": "ms",
+        "county": "Greene"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Greene County, Mississippi",
+                    "presumed": true
+                },
+                "data": "https://services8.arcgis.com/tlQz7EeAjopwvjKL/arcgis/rest/services/GreeneMS_addressing/FeatureServer/7",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "filter": "address > 0",
+                    "number": "address",
+                    "street": {
+                        "function": "regexp",
+                        "field": "fullname",
+                        "pattern": "\\b(S|LN|DR|RD) \\1\\b|(\\s)\\s+|$",
+                        "replace": "$1$2"
+                    },
+                    "unit": "addsuf"
+                }
+            }
+        ]
+    }
+}

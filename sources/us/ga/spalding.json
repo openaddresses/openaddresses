@@ -1,0 +1,48 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "13255",
+            "name": "Spalding County",
+            "state": "Georgia"
+        },
+        "country": "us",
+        "state": "ga",
+        "county": "spalding"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/IBG8fFojdkoiHAvQ/arcgis/rest/services/Parcels_Public_View/FeatureServer/1",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Spalding County Government",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^([1-9][0-9]*) .+?(?: (1/2))?$",
+                        "replace": "$1 $2"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^[1-9][0-9]* (.+?)(?: [A-K]| 1/2)?$",
+                        "replace": "$1"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "^[1-9][0-9]* .+ ([A-K])$"
+                    },
+                    "filter": "ADDRESS LIKE '[1-9]%'"
+                }
+            }
+        ]
+    }
+}

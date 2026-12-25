@@ -39,6 +39,24 @@
                     "region": "State",
                     "postcode": "Post_Code"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://services1.arcgis.com/6iYC5AXXYapRVNzl/arcgis/rest/services/McHenry_County_TaxParcels/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": "SiteAddressHouseNumber",
+                    "street": [
+                        "SiteAddressPrefixDirectional",
+                        "SiteAddressStreetName",
+                        "SiteAddressStreetSuffix",
+                        "SiteAddressPostDirectional"
+                    ],
+                    "city": "SiteAddressCity",
+                    "postcode": "SiteAddressZip",
+                    "filter": "SiteAddressHouseNumber<>'NA' AND SiteAddressHouseNumber<>'' AND SiteAddressStreetName<>''"
+                }
             }
         ],
         "parcels": [

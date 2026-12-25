@@ -1,0 +1,43 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "29053",
+            "name": "Cooper County",
+            "state": "Missouri"
+        },
+        "country": "us",
+        "state": "mo",
+        "county": "Cooper"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/bFapeQbvsZvOlCtF/arcgis/rest/services/Cooper_Address_Point/FeatureServer/1",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Cooper County 911",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "addrnum",
+                    "street": "fullname",
+                    "unit": [
+                        "unittype",
+                        "unitid"
+                    ],
+                    "city": "municipality",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "ZipCode",
+                        "pattern": "^(\\d{5})$"
+                    },
+                    "filter": "county = 'Cooper' AND addrnum IS NOT NULL AND addrnum <> '0' AND fullname IS NOT NULL AND fullname <> ''"
+                }
+            }
+        ]
+    }
+}

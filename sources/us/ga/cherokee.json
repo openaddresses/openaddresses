@@ -29,6 +29,40 @@
                     "city": "City",
                     "postcode": "Zip"
                 }
+            },
+            {
+                "name": "parcels",
+                "data": "https://services9.arcgis.com/CAVmSZdRT9pdZgEk/arcgis/rest/services/Cherokee_County_Parcels_2025/FeatureServer/2",
+                "website": "https://www.cherokeecountyga.gov/gis/",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "Property_Address",
+                        "pattern": "^(\\d+[A-Za-z]?) "
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "Property_Address",
+                        "pattern": "^\\d+[A-Za-z]? +(.+?)(?: +(?:Ste|Unit|Bldg) +\\S+)?$",
+                        "replace": "$1"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "Property_Address",
+                        "pattern": " ((?:Ste|Unit|Bldg) +\\S+)$"
+                    },
+                    "city": "Property_City",
+                    "postcode": "Property_Zip",
+                    "filter": "Property_Address LIKE '[0-9]% %'"
+                },
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Cherokee County GIS",
+                    "presumed": true,
+                    "remarks": "https://www.cherokeecountyga.gov/gis/"
+                }
             }
         ],
         "parcels": [

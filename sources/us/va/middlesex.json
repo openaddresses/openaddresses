@@ -14,15 +14,19 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://services9.arcgis.com/UrElc2PRESEUr5jw/arcgis/rest/services/Addresses/FeatureServer/7",
+                "data": "https://services9.arcgis.com/UrElc2PRESEUr5jw/arcgis/rest/services/Address_Points_View/FeatureServer/7",
                 "website": "https://gis-middlesex-county.hub.arcgis.com/",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": "ADDRNUM",
+                    "number": {
+                        "function": "join",
+                        "fields": ["PREADDRNUM", "ADDRNUM", "ADDRNUMSUF"],
+                        "separator": ""
+                    },
                     "street": ["STREET_PREFIX", "STREET_NAME", "STREET_SUFFIX", "STREET_SUFFIX_DIRECTION"],
                     "unit": ["UNITTYPE", "UNITID"],
-                    "city": "MUNICIPALITY",
+                    "city": "PO_NAME",
                     "postcode": "ZIP_5"
                 },
                 "license": {

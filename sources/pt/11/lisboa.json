@@ -1,0 +1,46 @@
+{
+    "coverage": {
+        "country": "pt",
+        "state": "11",
+        "city": "Lisboa"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://gisbase.cm-lisboa.pt/arcgisbase/rest/services/MapaBase_Cart2018/MapServer/3",
+                "website": "https://lisboainterativa.cm-lisboa.pt/",
+                "license": {
+                    "text": "CC0",
+                    "url": "https://opendefinition.org/licenses/cc-zero/",
+                    "attribution": true,
+                    "share-alike": false,
+                    "attribution name": "Câmara Municipal de Lisboa",
+                    "presumed": true,
+                    "remarks": "https://www.arcgis.com/sharing/rest/content/items/66eac5a8d1b749a9ab69bf3823283ae7/data"
+                },
+                "language": "pt",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "NP",
+                        "pattern": "^ *([0-9].*[^ ]|[0-9]) *$"
+                    },
+                    "street": {
+                        "function": "regexp",
+                        "field": "MORADA",
+                        "pattern": "^ *([^(]*[^( ])"
+                    },
+                    "city": {
+                        "function": "constant",
+                        "value": "Lisboa"
+                    },
+                    "id": "COD_SIG"
+                }
+            }
+        ]
+    }
+}

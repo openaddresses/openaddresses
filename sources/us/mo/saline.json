@@ -1,0 +1,39 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "29195",
+            "name": "Saline County",
+            "state": "Missouri"
+        },
+        "country": "us",
+        "state": "mo",
+        "county": "Saline"
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://services5.arcgis.com/UBmWJoPi1Hv4I6Qk/arcgis/rest/services/Address_Points_NEW/FeatureServer/0",
+                "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Saline County 911",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "addrnum",
+                    "street": "fullname",
+                    "unit": [
+                        "unittype",
+                        "unitid"
+                    ],
+                    "city": "municipality",
+                    "postcode": "ZipCode",
+                    "filter": "addrnum IS NOT NULL AND addrnum <> '0' AND fullname IS NOT NULL AND fullname <> ''"
+                }
+            }
+        ]
+    }
+}

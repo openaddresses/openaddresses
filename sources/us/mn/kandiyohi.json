@@ -25,6 +25,47 @@
                     "city": "POSTCOMM",
                     "postcode": "ZIP"
                 }
+            },
+            {
+                "name": "parcels",
+                "website": "https://gis.kcmn.us/arcgis/rest/services/Kandiyohi/PublicMailingKandi/FeatureServer",
+                "data": "https://gis.kcmn.us/arcgis/rest/services/Kandiyohi/PublicMailingKandi/FeatureServer/0",
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": "PROPHSENUM",
+                    "street": {
+                        "function": "chain",
+                        "variable": "street_wip",
+                        "functions": [
+                            {
+                                "function": "regexp",
+                                "field": "PROPROAD",
+                                "pattern": "^\\s*(.*?)(?:\\s*,?\\s*(?:#|\\b(?:UNIT|APT|SUITE|STE)\\b).*)?$",
+                                "replace": "$1"
+                            },
+                            {
+                                "function": "join",
+                                "fields": [
+                                    "oa:street_wip",
+                                    "PROPDIR"
+                                ],
+                                "separator": " "
+                            }
+                        ]
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "PROPROAD",
+                        "pattern": "(?:\\b(?:UNIT|APT|SUITE|STE)\\b\\s*#?|#)\\s*(\\S.*?)\\s*$"
+                    },
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "PROPZIP",
+                        "pattern": "^\\s*([0-9]{5})"
+                    },
+                    "filter": "PROPHSENUM<>'0' AND PROPHSENUM<>' ' AND PROPROAD<>' '"
+                }
             }
         ],
         "parcels": [
