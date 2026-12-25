@@ -14,14 +14,90 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/VA/Fluvanna_WebGIS/MapServer/0",
+                "data": "https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/FluvannaCo_GIS_View/FeatureServer/0",
+                "website": "https://hub-fluvanacounty.opendata.arcgis.com",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.fluvanna.gov/sites/default/files/fileattachments/county_policies/page/13488/policy_8.2._-_geographic_information_system_gis_data_release.pdf",
+                    "text": "Fluvanna County Policy 8.2 (GIS Data Release): requestors of digital map data must include a citation identifying Fluvanna County GIS as the source",
+                    "attribution": true,
+                    "attribution name": "Fluvanna County GIS",
+                    "share-alike": false
+                },
                 "conform": {
                     "format": "geojson",
-                    "number": "HOUSE_NUM",
-                    "street": "ROADNAME",
-                    "unit": "APARTMENT",
-                    "city": "Postal_Comm_Bound"
+                    "number": {
+                        "function": "format",
+                        "fields": [
+                            "Add_Number",
+                            "AddNum_Suf"
+                        ],
+                        "format": "$1$2"
+                    },
+                    "street": [
+                        "St_PreDir",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir"
+                    ],
+                    "city": "Post_Comm",
+                    "postcode": "Post_Code"
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/FluvannaCo_GIS_View/FeatureServer/2",
+                "website": "https://hub-fluvanacounty.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.fluvanna.gov/sites/default/files/fileattachments/county_policies/page/13488/policy_8.2._-_geographic_information_system_gis_data_release.pdf",
+                    "text": "Fluvanna County Policy 8.2 (GIS Data Release): requestors of digital map data must include a citation identifying Fluvanna County GIS as the source",
+                    "attribution": true,
+                    "attribution name": "Fluvanna County GIS",
+                    "share-alike": false
+                },
+                "conform": {
+                    "format": "geojson",
+                    "pid": "PIN"
+                }
+            }
+        ],
+        "buildings": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/FluvannaCo_GIS_View/FeatureServer/46",
+                "website": "https://hub-fluvanacounty.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.fluvanna.gov/sites/default/files/fileattachments/county_policies/page/13488/policy_8.2._-_geographic_information_system_gis_data_release.pdf",
+                    "text": "Fluvanna County Policy 8.2 (GIS Data Release): requestors of digital map data must include a citation identifying Fluvanna County GIS as the source",
+                    "attribution": true,
+                    "attribution name": "Fluvanna County GIS",
+                    "share-alike": false
+                },
+                "conform": {
+                    "format": "geojson"
+                }
+            }
+        ],
+        "centerlines": [
+            {
+                "name": "county",
+                "data": "https://services6.arcgis.com/r1gSVrLMgENXcPiq/arcgis/rest/services/FluvannaCo_GIS_View/FeatureServer/1",
+                "website": "https://hub-fluvanacounty.opendata.arcgis.com",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.fluvanna.gov/sites/default/files/fileattachments/county_policies/page/13488/policy_8.2._-_geographic_information_system_gis_data_release.pdf",
+                    "text": "Fluvanna County Policy 8.2 (GIS Data Release): requestors of digital map data must include a citation identifying Fluvanna County GIS as the source",
+                    "attribution": true,
+                    "attribution name": "Fluvanna County GIS",
+                    "share-alike": false
+                },
+                "conform": {
+                    "format": "geojson",
+                    "name": "Label"
                 }
             }
         ]
