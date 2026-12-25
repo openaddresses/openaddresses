@@ -1,0 +1,71 @@
+{
+    "coverage": {
+        "US Census": {
+            "geoid": "2670520",
+            "name": "City of Saginaw",
+            "state": "Michigan"
+        },
+        "country": "us",
+        "state": "mi",
+        "county": "Saginaw",
+        "city": "Saginaw",
+        "geometry": {
+            "type": "Point",
+            "coordinates": [
+                -83.95,
+                43.419
+            ]
+        }
+    },
+    "schema": 2,
+    "layers": {
+        "addresses": [
+            {
+                "name": "city",
+                "data": "https://services5.arcgis.com/uZSnuwEa6FV4eYFk/arcgis/rest/services/Parcels2026/FeatureServer/215",
+                "website": "https://www.saginaw-mi.com/352/GIS-Geographical-Information-Systems",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "City of Saginaw",
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "number": {
+                        "function": "regexp",
+                        "field": "ST_NUMBER",
+                        "pattern": "^([1-9][0-9]*)"
+                    },
+                    "street": [
+                        "PRE_DIR",
+                        "ST_NAME",
+                        "ST_SUFFIX"
+                    ],
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "PROP_ZIP",
+                        "pattern": "^(48[0-9]{3})"
+                    }
+                }
+            }
+        ],
+        "parcels": [
+            {
+                "name": "city",
+                "data": "https://services5.arcgis.com/uZSnuwEa6FV4eYFk/arcgis/rest/services/Parcels2026/FeatureServer/215",
+                "website": "https://www.saginaw-mi.com/352/GIS-Geographical-Information-Systems",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "City of Saginaw",
+                    "presumed": true
+                },
+                "protocol": "ESRI",
+                "conform": {
+                    "format": "geojson",
+                    "pid": "TAXID"
+                }
+            }
+        ]
+    }
+}
