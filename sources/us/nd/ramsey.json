@@ -14,136 +14,111 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://gis.co.ramsey.nd.us/arcgis/rest/services/EM/911_Points/MapServer/0",
+                "data": "https://services1.arcgis.com/Ppx8SK7eYa16HHRW/arcgis/rest/services/Address_Points_search_view/FeatureServer/0",
+                "website": "https://www.ramseycountynd.gov/158/IT-GIS",
                 "protocol": "ESRI",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Ramsey County",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson",
                     "number": {
-                        "function": "prefixed_number",
-                        "field": "SUBADDRESS"
+                        "function": "regexp",
+                        "field": "address_city",
+                        "pattern": "^(\\d+(?:\\s+1/2)?)\\s"
                     },
                     "street": {
                         "function": "regexp",
-                        "field": "SUBADDRESS",
-                        "pattern": "^(?:\\d+(?:-1/2)?\\s+)?(.+?)(?:(?:LT#|STE\\s|#|APT\\s|UNIT\\s|LOT\\s).+)?$"
+                        "field": "address_city",
+                        "pattern": "^\\d+(?:\\s+1/2)?\\s+(.+?)(?:\\s*\\([^)]*\\))?\\s*,[^,]*$"
                     },
                     "unit": {
                         "function": "regexp",
-                        "field": "SUBADDRESS",
-                        "pattern": "\\s+((?:LT#|STE\\s|#|APT\\s|UNIT\\s|LOT\\s).+)"
+                        "field": "address_city",
+                        "pattern": "\\(([A-Z]|[^)]*\\d[^)]*)\\)"
                     },
-                    "postcode": {
+                    "city": {
                         "function": "regexp",
-                        "field": "TOWNRURAL",
-                        "pattern": "(\\d+)$"
+                        "field": "address_city",
+                        "pattern": ",\\s*([^,]+?)\\s*$"
                     }
                 },
                 "test": {
                     "enabled": true,
-                    "description": "Ramsey County has units appended to address field",
+                    "description": "Number, street, unit and postal city share one field",
                     "acceptance-tests": [
                         {
-                            "description": "no unit",
+                            "description": "plain address",
                             "inputs": {
-                                "SUBADDRESS": "104 PARK AVE",
-                                "TOWNRURAL": "RURAL DEVILS LAKE  58301"
+                                "address_city": "520 OAKWOOD DR, DEVILS LAKE"
                             },
                             "expected": {
-                                "number": "104",
-                                "street": "PARK AVE",
+                                "number": "520",
+                                "street": "OAKWOOD DR",
                                 "unit": "",
-                                "postcode": "58301"
+                                "city": "DEVILS LAKE"
                             }
                         },
                         {
-                            "description": "LT unit designator",
+                            "description": "half number",
                             "inputs": {
-                                "SUBADDRESS": "118 WOODLAND AVE LT# 4",
-                                "TOWNRURAL": "RURAL DEVILS LAKE  58301"
+                                "address_city": "822 1/2 5TH AVE NE, DEVILS LAKE"
                             },
                             "expected": {
-                                "number": "118",
-                                "street": "WOODLAND AVE",
-                                "unit": "LT# 4",
-                                "postcode": "58301"
+                                "number": "822 1/2",
+                                "street": "5TH AVE NE",
+                                "unit": "",
+                                "city": "DEVILS LAKE"
                             }
                         },
                         {
-                            "description": "STE unit designator",
+                            "description": "numbered unit",
                             "inputs": {
-                                "SUBADDRESS": "509 5TH ST NE STE 3",
-                                "TOWNRURAL": "DEVILS LAKE  58301"
+                                "address_city": "224 5TH ST SE (8), DEVILS LAKE"
                             },
                             "expected": {
-                                "number": "509",
-                                "street": "5TH ST NE",
-                                "unit": "STE 3",
-                                "postcode": "58301"
+                                "number": "224",
+                                "street": "5TH ST SE",
+                                "unit": "8",
+                                "city": "DEVILS LAKE"
                             }
                         },
                         {
-                            "description": "# unit designator, with spaces",
+                            "description": "lettered unit",
                             "inputs": {
-                                "SUBADDRESS": "704 ELMWOOD RD # 4",
-                                "TOWNRURAL": "RURAL DEVILS LAKE  58301"
+                                "address_city": "334 VILLAGE AVE SE (B), DEVILS LAKE"
                             },
                             "expected": {
-                                "number": "704",
-                                "street": "ELMWOOD RD",
-                                "unit": "# 4",
-                                "postcode": "58301"
+                                "number": "334",
+                                "street": "VILLAGE AVE SE",
+                                "unit": "B",
+                                "city": "DEVILS LAKE"
                             }
                         },
                         {
-                            "description": "# unit designator, no space",
+                            "description": "lot",
                             "inputs": {
-                                "SUBADDRESS": "313 3RD AVE SE #2",
-                                "TOWNRURAL": "DEVILS LAKE  58301"
+                                "address_city": "7870 HIGHWAY 2 (LOT 23), DEVILS LAKE"
                             },
                             "expected": {
-                                "number": "313",
-                                "street": "3RD AVE SE",
-                                "unit": "#2",
-                                "postcode": "58301"
+                                "number": "7870",
+                                "street": "HIGHWAY 2",
+                                "unit": "LOT 23",
+                                "city": "DEVILS LAKE"
                             }
                         },
                         {
-                            "description": "APT unit designator",
+                            "description": "place name in parentheses is not a unit",
                             "inputs": {
-                                "SUBADDRESS": "511 1ST ST APT A",
-                                "TOWNRURAL": "DEVILS LAKE  58301"
+                                "address_city": "1012 WOODLAND DR (BOAT SHOP), DEVILS LAKE"
                             },
                             "expected": {
-                                "number": "511",
-                                "street": "1ST ST",
-                                "unit": "APT A",
-                                "postcode": "58301"
-                            }
-                        },
-                        {
-                            "description": "UNIT unit designator",
-                            "inputs": {
-                                "SUBADDRESS": "1001 WASHINGTON ST SE UNIT 2",
-                                "TOWNRURAL": "DEVILS LAKE  58301"
-                            },
-                            "expected": {
-                                "number": "1001",
-                                "street": "WASHINGTON ST SE",
-                                "unit": "UNIT 2",
-                                "postcode": "58301"
-                            }
-                        },
-                        {
-                            "description": "LOT unit designator",
-                            "inputs": {
-                                "SUBADDRESS": "4835 87TH AVE NE LOT 6",
-                                "TOWNRURAL": "RURAL DEVILS LAKE  58301"
-                            },
-                            "expected": {
-                                "number": "4835",
-                                "street": "87TH AVE NE",
-                                "unit": "LOT 6",
-                                "postcode": "58301"
+                                "number": "1012",
+                                "street": "WOODLAND DR",
+                                "unit": "",
+                                "city": "DEVILS LAKE"
                             }
                         }
                     ]
