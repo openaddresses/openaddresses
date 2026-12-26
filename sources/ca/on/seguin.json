@@ -9,14 +9,22 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.wpsgn.ca/arcgis/rest/services/OpenData/WPSGN_OPENDATA/MapServer/1",
-                "website": "https://www.seguin.ca/en/live/mapsgis.asp",
+                "data": "https://www.wpsgn.ca/s22/rest/services/NG911/NG911/FeatureServer/9112",
+                "website": "https://www.wpsgn.ca/opendata",
+                "license": {
+                    "url": "https://www.wpsgn.ca/ogl",
+                    "text": "Contains information licensed under the Open Government License – West Parry Sound Geography Network (WPSGN) / Township of The Archipelago.",
+                    "attribution": true,
+                    "attribution name": "West Parry Sound Geography Network (WPSGN)",
+                    "share-alike": false
+                },
                 "protocol": "ESRI",
                 "conform": {
-                    "number": "CivicNumber",
-                    "street": "CivicAddress",
-                    "city": "Municipality",
-                    "format": "geojson"
+                    "format": "geojson",
+                    "filter": "municipality = 'Township of Seguin'",
+                    "number": "add_num",
+                    "street": "name_body",
+                    "city": "municipality"
                 }
             }
         ]
