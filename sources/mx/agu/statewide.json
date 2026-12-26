@@ -12,26 +12,55 @@
         "addresses": [
             {
                 "name": "country",
-                "website": "https://busca.datos.gob.mx/#/conjuntos/directorio-estadistico-nacional-de-unidades-economicas-denue-por-entidad-federativa",
-                "conform": {
-                    "city": "Municipio",
-                    "street": "Nombre de la vialidad",
-                    "region": "Aguascalientes",
-                    "lon": "Longitud",
-                    "number": "Número exterior o kilómetro",
-                    "postcode": "Código Postal",
-                    "lat": "Latitud",
-                    "format": "csv"
-                },
-                "attribution": "Source: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE)",
-                "compression": "zip",
+                "data": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_01_csv.zip",
+                "website": "https://www.inegi.org.mx/app/descarga/?ti=6",
                 "license": {
-                    "url": "https://datos.gob.mx/libreusomx/",
+                    "url": "https://www.inegi.org.mx/inegi/terminos.html",
+                    "text": "Términos de Libre Uso de la Información del INEGI",
                     "attribution": true,
+                    "attribution name": "Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE)",
                     "share-alike": false
                 },
-                "data": "https://www3.inegi.org.mx/sistemas/descarga/descargaarchivo.aspx?file=DENUE%2fEntidad_federativa%2f01_Aguascalientes%2fdenue_01_25022015_csv.zip",
-                "protocol": "http"
+                "protocol": "http",
+                "compression": "zip",
+                "language": "es",
+                "conform": {
+                    "format": "csv",
+                    "file": "conjunto_de_datos/denue_inegi_01_.csv",
+                    "encoding": "cp1252",
+                    "srs": "EPSG:4326",
+                    "number": {
+                        "function": "regexp",
+                        "field": "NUMERO_EXT",
+                        "pattern": "^\\s*([1-9][0-9]*)\\s*$"
+                    },
+                    "street": {
+                        "function": "chain",
+                        "variable": "full_street",
+                        "functions": [
+                            {
+                                "function": "join",
+                                "fields": ["TIPO_VIAL", "NOM_VIAL"]
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "full_street",
+                                "pattern": "^(?!.*\\bNINGUNO$)(?:OTRO\\(ESPECIFIQUE\\) )?(.+)$"
+                            }
+                        ]
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "NUMERO_INT",
+                        "pattern": "^\\s*([1-9][0-9]*)\\s*$"
+                    },
+                    "city": "LOCALIDAD",
+                    "district": "MUNICIPIO",
+                    "region": "ENTIDAD",
+                    "postcode": "COD_POSTAL",
+                    "lat": "LATITUD",
+                    "lon": "LONGITUD"
+                }
             }
         ]
     }
