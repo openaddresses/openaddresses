@@ -21,25 +21,32 @@
         "addresses": [
             {
                 "name": "city",
-                "website": "https://open-data-newbraunfels.hub.arcgis.com/datasets/newbraunfels::addresses/about",
-                "data": "https://gismaps.newbraunfels.gov/arcserverwa22/rest/services/OpenData/AddressesBoundaries/MapServer/0",
+                "website": "https://open-data-newbraunfels.hub.arcgis.com/pages/data-downloads#dl-addressing",
+                "data": "https://gismaps.newbraunfels.gov/openDataExport/geoaddressing_shp.zip",
                 "license": {
                     "text": "Indemnification",
                     "attribution": false,
                     "share-alike": false
                 },
-                "protocol": "ESRI",
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
+                    "format": "shapefile",
                     "number": [
-                        "ADDRNUM",
-                        "ADDRNUMSUF"
+                        "add_number",
+                        "addnum_suf"
                     ],
                     "unit": [
-                        "UNITTYPE",
-                        "UNITID"
+                        "subaddrtyp",
+                        "subaddrnum"
                     ],
-                    "street": "FULLNAME"
+                    "street": [
+                        "st_predir",
+                        "st_name",
+                        "st_type",
+                        "st_posdir"
+                    ],
+                    "postcode": "post_code"
                 }
             }
         ]
