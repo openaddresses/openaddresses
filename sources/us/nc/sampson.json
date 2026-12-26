@@ -14,18 +14,30 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://web1.mobile311.com/arcgis/rest/services/NorthCarolina/Sampson2/MapServer/35",
+                "data": "https://services3.arcgis.com/fM4kjZmPOS4ay2Ff/arcgis/rest/services/Address_Points/FeatureServer/0",
+                "website": "https://gis-sampsoncounty.hub.arcgis.com",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://gis-sampsoncounty.hub.arcgis.com/pages/terms",
+                    "attribution": true,
+                    "attribution name": "Sampson County GIS",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson",
-                    "number": {
-                        "function": "prefixed_number",
-                        "field": "PARCEL_ADD"
+                    "number": "ADDR_HN",
+                    "street": [
+                        "ADDR_PD",
+                        "ADDR_SN",
+                        "ADDR_ST",
+                        "ADDR_SD"
+                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "\\s((?:APT|UNIT|UNT|LOT|STE|SUITE|BLDG)\\s+.+)$"
                     },
-                    "street": {
-                        "function": "postfixed_street",
-                        "field": "PARCEL_ADD"
-                    }
+                    "city": "COMMUNITY"
                 }
             }
         ]
