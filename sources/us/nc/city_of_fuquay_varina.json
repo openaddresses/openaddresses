@@ -21,18 +21,28 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://arcgis.fuquay-varina.org/arcgis/rest/services/public/Address_Points/MapServer/0",
+                "data": "https://gis1.fuquay-varina.org/server/rest/services/Public/Property/MapServer/0",
+                "website": "https://data-tofv.opendata.arcgis.com",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=9c2de8e2d50441c182e1206a026b7da5",
+                    "text": "For public use.",
+                    "attribution": true,
+                    "attribution name": "Town of Fuquay-Varina",
+                    "presumed": true
+                },
                 "conform": {
                     "format": "geojson",
-                    "number": "Str_Num",
+                    "number": "str_num",
                     "street": [
-                        "Str_Dir",
-                        "Str_Name",
-                        "Str_Type",
-                        "Post_Str_D"
+                        "dir_prefix",
+                        "st_name",
+                        "st_type",
+                        "dir_suffix"
                     ],
-                    "unit": "Str_Apt_Nu"
+                    "unit": "unit",
+                    "city": "postal_city",
+                    "postcode": "zip_code_5"
                 }
             }
         ]
