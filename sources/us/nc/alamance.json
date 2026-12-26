@@ -14,32 +14,38 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://apps.alamance-nc.com/gisftp/Addresses_Streets_CityLimits_Parcels_Shapefiles_06122019.zip",
-                "protocol": "http",
-                "compression": "zip",
-                "website": "https://apps.alamance-nc.com/gisftp/",
+                "data": "https://apps.alamance-nc.com/arcgis/rest/services/Addresses/FeatureServer/0",
+                "protocol": "ESRI",
+                "website": "https://www.alamance-nc.com/newgis/",
+                "license": {
+                    "url": "https://www.arcgis.com/home/item.html?id=dbe40ec18b2b48b88630d24fc8088009",
+                    "attribution": true,
+                    "attribution name": "Alamance County GIS",
+                    "presumed": true
+                },
                 "conform": {
-                    "format": "shapefile",
-                    "file": "Addresses_Streets_CityLimits_Parcels_Shapefiles_06122019/Address.shp",
+                    "format": "geojson",
                     "id": "ADDRESSID",
-                    "number": [
-                        "ADDRNUMBER",
-                        "ADDRSUFFIX"
-                    ],
+                    "number": {
+                        "function": "regexp",
+                        "field": "Add_Number",
+                        "pattern": "^([1-9][0-9]*)$"
+                    },
                     "street": [
-                        "DIRECTION",
-                        "STREETNAME",
-                        "STREETYPE",
-                        "STREETSUFF"
+                        "St_PreDir",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir",
+                        "St_PosMod"
                     ],
                     "unit": [
                         "UNITYPE",
                         "UNIT"
                     ],
-                    "city": "COMMUNITY",
-                    "district": "COUNTY",
-                    "region": "STATE",
-                    "postcode": "ZIPCODE"
+                    "city": "Post_Comm",
+                    "district": "CountyNG",
+                    "region": "StateNG",
+                    "postcode": "Post_Code"
                 }
             }
         ]
