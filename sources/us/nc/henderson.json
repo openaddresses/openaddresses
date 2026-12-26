@@ -38,16 +38,14 @@
                     "city": {
                         "function": "regexp",
                         "field": "Post_Comm",
-                        "pattern": "^OUTSIDE HENDERSON COUNTY$",
-                        "replace": ""
+                        "pattern": "^(?!OUTSIDE HENDERSON COUNTY$)(.*)$"
                     },
                     "district": "County",
                     "region": "State",
                     "postcode": {
                         "function": "regexp",
                         "field": "Post_Code",
-                        "pattern": "^0+$",
-                        "replace": ""
+                        "pattern": "^(?!0+$)(.*)$"
                     }
                 }
             }
