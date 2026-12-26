@@ -16,23 +16,23 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://cartes.rouyn-noranda.ca/server/rest/services/Donnees_ouvertes/Adresses_ponctuelles/MapServer/0",
+                "data": "https://carte.rouyn-noranda.ca/arcgis/rest/services/Donnees_ouvertes/Donnees_ouvertes/MapServer/0",
                 "website": "https://donnees-ouvertes-vrn.opendata.arcgis.com/datasets/ee7db191410b439bb81f46a3a6dafe79_0",
                 "protocol": "ESRI",
                 "license": {
                     "url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
                     "attribution": true,
+                    "attribution name": "Ville de Rouyn-Noranda",
                     "share-alike": false
                 },
                 "conform": {
                     "format": "geojson",
                     "number": "NO_CIVIQUE",
-                    "street": [
-                        "TYPE_VOIE",
-                        "LIEN_VOIE",
-                        "NOM_VOIE",
-                        "ORIENTATION"
-                    ]
+                    "street": {
+                        "function": "regexp",
+                        "field": "ADRESSE_COMPLETE",
+                        "pattern": "^\\S+\\s+(.*)$"
+                    }
                 }
             }
         ]
