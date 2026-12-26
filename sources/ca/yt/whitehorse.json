@@ -13,14 +13,43 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://ags.whitehorse.ca/agswa/rest/services/Land_Records_v18/MapServer/3",
-                "website": "https://gisext.whitehorse.ca",
+                "data": "https://mapservices.gov.yk.ca/arcgis/rest/services/GeoYukon/GY_EmergencyManagement/MapServer/28",
+                "website": "https://open.yukon.ca/data/ng911-site-structure-addresses-whitehorse",
                 "protocol": "ESRI",
+                "license": {
+                    "text": "Open Government Licence - Yukon",
+                    "url": "https://open.yukon.ca/data/open-government-licence-yukon",
+                    "attribution": true,
+                    "attribution name": "Government of Yukon on behalf of the City of Whitehorse",
+                    "share-alike": false
+                },
                 "conform": {
                     "format": "geojson",
-                    "unit": "Suite",
-                    "number": "House",
-                    "street": "Street"
+                    "number": {
+                        "function": "chain",
+                        "variable": "full_number",
+                        "functions": [
+                            {
+                                "function": "join",
+                                "fields": ["ADD_NUMBER", "ADDNUM_SUF"],
+                                "separator": ""
+                            },
+                            {
+                                "function": "regexp",
+                                "field": "full_number",
+                                "pattern": "^([1-9][0-9]*(?:[A-C]|\\.[0-9])?)"
+                            }
+                        ]
+                    },
+                    "street": ["ST_PREDIR", "ST_PRETYP", "ST_NAME", "ST_POSTYPE", "ST_POSDIR"],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "UNIT",
+                        "pattern": "^(?!0$)(.+)$"
+                    },
+                    "city": "INC_MUNI",
+                    "region": "STATE",
+                    "postcode": "POST_CODE"
                 }
             }
         ],
