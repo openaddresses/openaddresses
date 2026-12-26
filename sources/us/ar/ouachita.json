@@ -14,28 +14,39 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.efsedge.com/arcgis/rest/services/Ouachita_County/Ouachita_Vector/MapServer/5",
-                "protocol": "ESRI",
+                "data": "https://geostor-vectors.s3.amazonaws.com/Location/FGDB/SITUS_ADDRESS_PT/County/SITUS_ADDRESS_PT_OUACHITA.gdb.zip",
+                "website": "https://gis.arkansas.gov/product/situs-address-points/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Arkansas GIS Office",
+                    "presumed": true
+                },
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
+                    "format": "gdb",
+                    "file": "temp.gdb",
+                    "layer": "SITUS_ADDRESS_PT",
                     "number": [
-                        "ADR_NUM",
-                        "ADR_NUM_SU"
+                        "adr_num",
+                        "adr_num_suf"
                     ],
                     "street": [
-                        "PRE_DIR",
-                        "PSTR_NAME",
-                        "PSTR_TYPE",
-                        "PSUF_DIR"
+                        "pre_dir",
+                        "pre_type",
+                        "pstr_nam",
+                        "pstr_type",
+                        "psuf_dir",
+                        "pstr_mod"
                     ],
                     "unit": [
-                        "ADR_UNIT_TYP",
-                        "ADR_UNIT_ID"
+                        "adr_unit_typ",
+                        "adr_unit_id"
                     ],
-                    "city": "ADR_CITY",
-                    "district": "CNTY_NAME",
-                    "region": "ADR_STATE",
-                    "postcode": "ADR_ZIP5"
+                    "city": "adr_city",
+                    "district": "cnty_name",
+                    "region": "adr_state",
+                    "postcode": "adr_zip5"
                 }
             }
         ]
