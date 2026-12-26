@@ -14,22 +14,24 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/GIS_OnlineMap/MapServer/0",
+                "data": "https://services9.arcgis.com/1W1HM6U4efbQ7mKR/arcgis/rest/services/Addresses12_15/FeatureServer/0",
                 "website": "https://www.valencianm.gov/our-county/assessor/gis/",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "number": {
                         "function": "prefixed_number",
-                        "field": "Address"
+                        "field": "ADDRESS"
                     },
                     "street": {
                         "function": "postfixed_street",
-                        "field": "Address"
+                        "field": "ADDRESS",
+                        "may_contain_units": true
                     },
-                    "city": "City",
-                    "postcode": "Zip",
-                    "region": "State"
+                    "unit": {
+                        "function": "postfixed_unit",
+                        "field": "ADDRESS"
+                    }
                 },
                 "license": {
                     "attribution": true,
@@ -42,7 +44,7 @@
         "parcels": [
             {
                 "name": "county",
-                "data": "https://arcgisce2.co.valencia.nm.us/arcgis/rest/services/GIS_OnlineMap/MapServer/14",
+                "data": "https://services9.arcgis.com/1W1HM6U4efbQ7mKR/arcgis/rest/services/ValenciaCo12.15.26/FeatureServer/0",
                 "website": "https://www.valencianm.gov/our-county/assessor/gis/",
                 "protocol": "ESRI",
                 "conform": {
