@@ -14,27 +14,34 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://data.openaddresses.io/cache/uploads/migurski/43717f/StutsmanAddressPoints.zip",
-                "protocol": "http",
-                "compression": "zip",
+                "data": "https://services5.arcgis.com/XN7uCzq5lFAZKAeR/arcgis/rest/services/NG911_Address_Points_Clipped/FeatureServer/0",
+                "website": "https://www.stutsmancounty.gov/departments/gis/",
+                "license": {
+                    "url": "https://www.stutsmancounty.gov/departments/gis/",
+                    "attribution": true,
+                    "attribution name": "Stutsman County",
+                    "presumed": true
+                },
+                "protocol": "ESRI",
                 "conform": {
-                    "format": "shapefile",
-                    "number": {
-                        "function": "regexp",
-                        "field": "DLVRY_ADD",
-                        "pattern": "^([0-9]+)"
-                    },
-                    "street": {
-                        "function": "regexp",
-                        "field": "DLVRY_ADD",
-                        "pattern": "^(?:[0-9]+)(.*?)( (UNIT|LOT).*|$)",
-                        "replace": "$1"
-                    },
-                    "unit": {
-                        "function": "regexp",
-                        "field": "DLVRY_ADD",
-                        "pattern": " ((?:UNIT|LOT) .+)$"
-                    }
+                    "format": "geojson",
+                    "number": [
+                        "Add_Number",
+                        "AddNum_Suf"
+                    ],
+                    "street": [
+                        "St_PreMod",
+                        "St_PreDir",
+                        "St_PreTyp",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir"
+                    ],
+                    "unit": "Unit",
+                    "city": "Post_Comm",
+                    "postcode": "Post_Code",
+                    "district": "County",
+                    "region": "State"
                 }
             }
         ]
