@@ -24,11 +24,15 @@
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": [
-                        "vector.SDE.Address.HSEPRE",
-                        "vector.SDE.Address.HSENO",
-                        "vector.SDE.Address.HALF"
-                    ],
+                    "number": {
+                        "function": "format",
+                        "fields": [
+                            "vector.SDE.Address.HSEPRE",
+                            "vector.SDE.Address.HSENO",
+                            "vector.SDE.Address.HALF"
+                        ],
+                        "format": "$1$2 $3"
+                    },
                     "street": [
                         "vector.SDE.Address.PD",
                         "vector.SDE.Address.STREET"
