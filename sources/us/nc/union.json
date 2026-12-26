@@ -14,19 +14,27 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://gis-web.co.union.nc.us/arcgis/rest/services/GoMaps/UnionGoMaps/MapServer/7",
+                "data": "https://atlas.unioncountync.gov/server/rest/services/UNION_COUNTY_LAYERS/MapServer/152",
                 "license": {
-                    "url": "https://www.unioncountync.gov/government/departments-f-p/gis-mapping/downloadable-gis-data"
+                    "url": "https://www.unioncountync.gov/government/departments-f-p/gis-mapping/downloadable-gis-data",
+                    "attribution": true,
+                    "attribution name": "Union County GIS",
+                    "presumed": true
                 },
                 "website": "https://www.unioncountync.gov/government/departments-f-p/gis-mapping",
-                "note": "Data source missing street suffixes as of 2022, but available via zipped shapefile at an unstable url. Emailed.",
                 "contact": { "email": "GISHelp@unioncountync.gov" },
                 "protocol": "ESRI",
                 "conform": {
                     "accuracy": 1,
                     "format": "geojson",
-                    "number": "Add_Number",
-                    "street": "St_Name"
+                    "number": "NUM",
+                    "street": [
+                        "DIR",
+                        "NAME",
+                        "TYPE",
+                        "SUFFIX"
+                    ],
+                    "unit": "APT"
                 }
             }
         ]
