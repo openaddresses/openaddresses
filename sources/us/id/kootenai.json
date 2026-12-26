@@ -14,10 +14,19 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://gis.kcgov.us/arcgis/rest/services/External/KC_CRW_View_Layers/MapServer/0",
-                "protocol": "ESRI",
+                "data": "ftp://ftp.kcgov.us/GISData/Transportation/kcstruc.zip",
+                "website": "https://www.kcgov.us/178/GIS-Mapping",
+                "protocol": "ftp",
+                "compression": "zip",
+                "license": {
+                    "url": "ftp://ftp.kcgov.us/GISData/Metadata/kcstruc.shp.xml",
+                    "text": "Public data, no restrictions on use. Data is offered \"as is\", for reference purposes only, and Kootenai County is not responsible for inaccuracies or misuse of the data.",
+                    "attribution": false,
+                    "attribution name": "Kootenai County GIS",
+                    "share-alike": false
+                },
                 "conform": {
-                    "format": "geojson",
+                    "format": "shapefile",
                     "number": "HOUSE_NUM",
                     "street": [
                         "PRE_DIR",
@@ -33,10 +42,19 @@
         "parcels": [
             {
                 "name": "county",
-                "data": "https://gis.kcgov.us/arcgis/rest/services/External/KC_CRW_View_Layers/MapServer/8",
-                "protocol": "ESRI",
+                "data": "ftp://ftp.kcgov.us/GISData/Cadastral/Parcel_Maps/kc_parcel_poly.zip",
+                "website": "https://www.kcgov.us/178/GIS-Mapping",
+                "protocol": "ftp",
+                "compression": "zip",
+                "license": {
+                    "url": "ftp://ftp.kcgov.us/GISData/Metadata/parcelmaps.xml",
+                    "text": "Public data, no restrictions on use. Data is offered \"as is\", for reference purposes only, and Kootenai County is not responsible for inaccuracies or misuse of the data.",
+                    "attribution": false,
+                    "attribution name": "Kootenai County GIS",
+                    "share-alike": false
+                },
                 "conform": {
-                    "format": "geojson",
+                    "format": "shapefile",
                     "pid": "PID"
                 }
             }
