@@ -16,6 +16,12 @@
                 "name": "county",
                 "data": "https://services2.arcgis.com/7Zo7vX4Yxo9Z7Vw3/ArcGIS/rest/services/MyMapService/FeatureServer/0",
                 "protocol": "ESRI",
+                "website": "https://galvestoncad.org/gis-data/",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Galveston Central Appraisal District",
+                    "presumed": true
+                },
                 "conform": {
                     "number": "SITUS_NO",
                     "street": {
@@ -31,7 +37,7 @@
                     "city": {
                         "function": "regexp",
                         "field": "SITUS",
-                        "pattern": "^(?:.*?)(?<=[\\s,0-9])(TIKI ISLAND|TEXAS CITY|SANTA FE|SAN LEON|PORT BOLIVAR|LEAGUE CITY|LA MARQUE|KEMAH|JAMAICA BEACH|HITCHCOCK|HIGH ISLAND|GILCHRIST|GALVESTON|FRIENDSWOOD|DICKINSON|CRYSTAL BEACH|CLEAR LAKE SHORES|CAPLEN|BOLIVAR PENINSULA|BAYVIEW|BAYOU VISTA|BACLIFF|ALTA LOMA|ALGOA),?\\s*TX\\s*(?:[,\\s]\\s*[0-9]{5}(?:\\-0-9{4})?)?$"
+                        "pattern": "^(?:.*?)(?<=[\\s,0-9])(TIKI ISLAND|TEXAS CITY|SANTA FE|SAN LEON|PORT BOLIVAR|LEAGUE CITY|LA MARQUE|KEMAH|JAMAICA BEACH|HITCHCOCK|HIGH ISLAND|GILCHRIST|GALVESTON|FRIENDSWOOD|DICKINSON|CRYSTAL BEACH|CLEAR LAKE SHORES|CAPLEN|BOLIVAR PENINSULA|BAYVIEW|BAYOU VISTA|BACLIFF|ALTA LOMA|ALGOA),?\\s*TX\\s*(?:[,\\s]\\s*[0-9]{5}(?:\\-[0-9]{4})?)?$"
                     },
                     "region": {
                         "function": "regexp",
@@ -52,8 +58,8 @@
                         {
                             "description": "c50b293-1",
                             "inputs": {
-                                "situs": "27030 ESTUARY DR, UNIT #101, GALVESTON, TX  77554",
-                                "situs_no": "27030"
+                                "SITUS": "27030 ESTUARY DR, UNIT #101, GALVESTON, TX  77554",
+                                "SITUS_NO": "27030"
                             },
                             "expected": {
                                 "number": "27030",
@@ -67,8 +73,8 @@
                         {
                             "description": "c50b293-2",
                             "inputs": {
-                                "situs": "27130 ESTUARY DR, GALVESTON, TX  77554",
-                                "situs_no": "27130"
+                                "SITUS": "27130 ESTUARY DR, GALVESTON, TX  77554",
+                                "SITUS_NO": "27130"
                             },
                             "expected": {
                                 "number": "27130",
@@ -82,8 +88,8 @@
                         {
                             "description": "5355d90-1",
                             "inputs": {
-                                "situs": "27030 ESTUARY DR UNIT 101GALVESTON, TX 77554",
-                                "situs_no": "27030"
+                                "SITUS": "27030 ESTUARY DR UNIT 101GALVESTON, TX 77554",
+                                "SITUS_NO": "27030"
                             },
                             "expected": {
                                 "number": "27030",
@@ -97,8 +103,8 @@
                         {
                             "description": "5355d90-2",
                             "inputs": {
-                                "situs": "27130 ESTUARY DR GALVESTON, TX 77554",
-                                "situs_no": "27130"
+                                "SITUS": "27130 ESTUARY DR GALVESTON, TX 77554",
+                                "SITUS_NO": "27130"
                             },
                             "expected": {
                                 "number": "27130",
