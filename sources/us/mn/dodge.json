@@ -14,32 +14,46 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://maps.co.goodhue.mn.us/server/rest/services/CountyDataDC/DodgeAssessors/MapServer/12",
+                "data": "https://publicmaps.co.goodhue.mn.us/arcgis/rest/services/DodgeCounty/DodgeAssessors/MapServer/12",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
-                    "number": {
-                        "function": "prefixed_number",
-                        "field": "ADDRESS"
-                    },
-                    "street": {
-                        "function": "postfixed_street",
-                        "field": "ADDRESS"
-                    },
-                    "postcode": "ZIPCODE",
-                    "city": "COMMUNITY",
-                    "region": "STATE"
+                    "number": "C0HSENO1",
+                    "street": [
+                        "LST_NAME",
+                        "LST_TYPE",
+                        "LST_POSDIR"
+                    ],
+                    "city": "C0CITY",
+                    "postcode": "C0ZIPCD6S",
+                    "region": "STATE_CODE"
+                },
+                "website": "https://dodge-county-hub-goodhueco.hub.arcgis.com/pages/3e8bba41493c432798b37dd7fc053c6c",
+                "license": {
+                    "url": "https://dodge-county-hub-goodhueco.hub.arcgis.com/pages/3e8bba41493c432798b37dd7fc053c6c",
+                    "text": "Dodge County now offers free and open data available for use.",
+                    "attribution": true,
+                    "attribution name": "Dodge County GIS",
+                    "presumed": true
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://maps.co.goodhue.mn.us/server/rest/services/CountyDataDC/DodgeAssessors/MapServer/17",
+                "data": "https://publicmaps.co.goodhue.mn.us/arcgis/rest/services/DodgeCounty/DodgeAssessors/MapServer/17",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "pid": "PIN"
+                },
+                "website": "https://dodge-county-hub-goodhueco.hub.arcgis.com/pages/3e8bba41493c432798b37dd7fc053c6c",
+                "license": {
+                    "url": "https://dodge-county-hub-goodhueco.hub.arcgis.com/pages/3e8bba41493c432798b37dd7fc053c6c",
+                    "text": "Dodge County now offers free and open data available for use.",
+                    "attribution": true,
+                    "attribution name": "Dodge County GIS",
+                    "presumed": true
                 }
             }
         ]
