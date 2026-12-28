@@ -22,21 +22,28 @@
         "addresses": [
             {
                 "name": "city",
-                "data": "https://gispublicweb.provo.org/arcgis/rest/services/Basemap2/MapServer/1",
+                "data": "https://gispublicweb.provo.gov/arcgis/rest/services/Address/FeatureServer/0",
+                "website": "https://www.arcgis.com/home/item.html?id=0f52638403ab4ab5ba2ed5c990e4830d",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Provo City",
+                    "presumed": true
+                },
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "id": "ADDRESSID",
                     "number": "ADDRESS_NUM",
                     "street": {
-                        "function": "remove_prefix",
+                        "function": "regexp",
                         "field": "ADDRESS",
-                        "field_to_remove": "ADDRESS_NUM"
+                        "pattern": "(?i)^\\S+ +(.*?)(?: +(?:APT|BSMT|BLDG|FL|FRNT|HNGR|LOWR|REAR|STE|TRLR|UNIT|UPPR|HM|OUTB|CELL|OFC|SPC)(?: .*)?)?$"
                     },
-                    "unit": [
-                        "UNIT_TYPE",
-                        "UNIT_NUM"
-                    ],
+                    "unit": {
+                        "function": "regexp",
+                        "field": "ADDRESS",
+                        "pattern": "(?i)^\\S+ +.*? +((?:APT|BSMT|BLDG|FL|FRNT|HNGR|LOWR|REAR|STE|TRLR|UNIT|UPPR|HM|OUTB|CELL|OFC|SPC)(?: .*)?)$"
+                    },
                     "postcode": "ADDRESS_ZIP"
                 }
             }
