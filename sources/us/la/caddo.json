@@ -14,29 +14,50 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://web1.mobile311.com/arcgis/rest/services/Louisiana/ParishOfCaddo/MapServer/2",
+                "data": "https://services3.arcgis.com/cEsSI6IR59h5UGE4/arcgis/rest/services/MPC_Zoning06022026_view/FeatureServer/32",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "number": {
-                        "function": "prefixed_number",
-                        "field": "PROP_ADDRE"
+                        "function": "regexp",
+                        "field": "PROP_ADDRE",
+                        "pattern": "^\\s*([1-9][0-9]*)\\s+(?!None\\s*$)"
                     },
                     "street": {
-                        "function": "postfixed_street",
-                        "field": "PROP_ADDRE"
+                        "function": "regexp",
+                        "field": "PROP_ADDRE",
+                        "pattern": "^\\s*[1-9][0-9]*\\s+(?!None\\s*$)(.*?)(?:\\s+(?:#|Unit ).*)?\\s*$"
+                    },
+                    "unit": {
+                        "function": "regexp",
+                        "field": "PROP_ADDRE",
+                        "pattern": "\\s((?:#|Unit ).*?)\\s*$"
                     }
+                },
+                "website": "https://experience.arcgis.com/experience/bb5aa42349924656a6708bbf73e7136a",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Shreveport-Caddo Metropolitan Planning Commission",
+                    "presumed": true,
+                    "remarks": "https://experience.arcgis.com/experience/bb5aa42349924656a6708bbf73e7136a"
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://web1.mobile311.com/arcgis/rest/services/Louisiana/ParishOfCaddo/MapServer/2",
+                "data": "https://services3.arcgis.com/cEsSI6IR59h5UGE4/arcgis/rest/services/MPC_Zoning06022026_view/FeatureServer/32",
                 "protocol": "ESRI",
                 "conform": {
                     "format": "geojson",
                     "pid": "GEOGNO"
+                },
+                "website": "https://experience.arcgis.com/experience/bb5aa42349924656a6708bbf73e7136a",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Shreveport-Caddo Metropolitan Planning Commission",
+                    "presumed": true,
+                    "remarks": "https://experience.arcgis.com/experience/bb5aa42349924656a6708bbf73e7136a"
                 }
             }
         ]
