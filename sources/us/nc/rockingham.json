@@ -14,59 +14,77 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/NC/Rockingham/MapServer/1",
-                "protocol": "ESRI",
+                "data": "https://s3.amazonaws.com/dit-cgia-gis-data/NCOM-data/addresses/ROCKINGHAM-addresses-11-24-2026.zip",
+                "website": "https://www.nconemap.gov/pages/addresses",
+                "license": {
+                    "url": "https://www.nconemap.gov/pages/terms",
+                    "text": "CGIA, in cooperation with partner organizations, is committed to offering access to current State geospatial information at no charge. By sharing their content, all partner organizations understand this free and unrestricted use policy. Any sale of this data must not violate applicable state laws or regulations.",
+                    "attribution": true,
+                    "attribution name": "NC OneMap",
+                    "share-alike": false
+                },
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
-                    "number": "ADDRESS_NU",
+                    "format": "gdb",
+                    "layer": "ROCKINGHAM",
+                    "number": [
+                        "Add_Number",
+                        "AddNum_Suf"
+                    ],
                     "street": [
-                        "ROAD_PRE",
-                        "STREET_NAM",
-                        "STREET_TYP",
-                        "ROAD_SUF"
+                        "St_PreDir",
+                        "St_PreMod",
+                        "St_PreSep",
+                        "St_PreTyp",
+                        "St_Name",
+                        "St_PosDir",
+                        "St_PosMod",
+                        "St_PosTyp"
                     ],
                     "unit": [
-                        "BUILDING_N",
-                        "APARTMENT"
+                        "Building",
+                        "Unit"
                     ],
-                    "city": "CITY",
-                    "postcode": "ZIP"
+                    "city": "Post_Comm",
+                    "district": "County",
+                    "region": "State",
+                    "postcode": "Post_Code"
                 }
             }
         ],
         "parcels": [
             {
                 "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/NC/Rockingham/MapServer/8",
-                "protocol": "ESRI",
+                "data": "https://s3.amazonaws.com/dit-cgia-gis-data/NCOM-data/parcels/rockingham-parcels-07-14-2026.zip",
+                "website": "https://www.nconemap.gov/pages/parcels",
+                "license": {
+                    "url": "https://www.nconemap.gov/pages/terms",
+                    "text": "CGIA, in cooperation with partner organizations, is committed to offering access to current State geospatial information at no charge. By sharing their content, all partner organizations understand this free and unrestricted use policy. Any sale of this data must not violate applicable state laws or regulations.",
+                    "attribution": true,
+                    "attribution name": "NC OneMap",
+                    "share-alike": false
+                },
+                "protocol": "http",
+                "compression": "zip",
                 "conform": {
-                    "format": "geojson",
-                    "pid": "PIN",
+                    "format": "shapefile",
+                    "file": "nc_rockingham_parcels_poly.shp",
+                    "pid": "parno",
                     "owners": [
                         {
-                            "name": "Name1",
+                            "name": "ownname",
                             "address": [
-                                "TaxpayAddress1",
-                                "TaxpayAddress2",
-                                "TaxpayCity",
-                                "TaxpayState",
-                                "TaxpayZIP"
+                                "mailadd",
+                                "mcity",
+                                "mstate",
+                                "mzip"
                             ]
                         },
                         {
-                            "name": "Name2"
+                            "name": "ownname2"
                         }
                     ]
-                }
-            }
-        ],
-        "buildings": [
-            {
-                "name": "county",
-                "data": "https://www.webgis.net/arcgis/rest/services/NC/Rockingham/MapServer/3",
-                "protocol": "ESRI",
-                "conform": {
-                    "format": "geojson"
                 }
             }
         ]
