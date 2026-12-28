@@ -14,24 +14,39 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://gisproxy.hendersoncountync.gov/arcgis/rest/services/All_Dynamic_Layers/MapServer/1",
+                "data": "https://gisweb.hendersoncountync.gov/arcgis/rest/services/Addresses/FeatureServer/0",
                 "protocol": "ESRI",
-                "website": "https://www.hendersoncountync.org/gis/gisdownload.html",
+                "website": "https://www.hendersoncountync.gov/gis",
+                "license": {
+                    "attribution": true,
+                    "attribution name": "Henderson County, North Carolina",
+                    "presumed": true,
+                    "remarks": "https://www.hendersoncountync.gov/1579/GIS-Disclaimer"
+                },
                 "conform": {
                     "format": "geojson",
-                    "id": "ADDRESSID",
-                    "number": "ADDNUM",
+                    "id": "Site_NGUID",
+                    "number": "Add_Number",
                     "street": [
-                        "PREDIR",
-                        "ST_NAME",
-                        "ST_TYPE",
-                        "POSTDIR"
+                        "St_PreDir",
+                        "St_PreTyp",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir"
                     ],
-                    "unit": "UNIT",
-                    "city": "POST_COM",
-                    "district": "COUNTY",
-                    "region": "STATE",
-                    "postcode": "POST_CODE"
+                    "unit": "Unit",
+                    "city": {
+                        "function": "regexp",
+                        "field": "Post_Comm",
+                        "pattern": "^(?!OUTSIDE HENDERSON COUNTY$)(.*)$"
+                    },
+                    "district": "County",
+                    "region": "State",
+                    "postcode": {
+                        "function": "regexp",
+                        "field": "Post_Code",
+                        "pattern": "^(?!0+$)(.*)$"
+                    }
                 }
             }
         ]
