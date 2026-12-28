@@ -14,17 +14,29 @@
         "addresses": [
             {
                 "name": "county",
-                "data": "https://ags3.lincoln.ne.gov/arcgis/rest/services/Assessor/Pub_Parcels/MapServer/0",
+                "data": "https://gis.lincoln.ne.gov/public/rest/services/BuildingSafety/Addresses/MapServer/0",
+                "website": "https://data2-lincolnne.opendata.arcgis.com/datasets/47bc9b7352ee4ffe8a9aaf9653a85d1b_0",
                 "protocol": "ESRI",
+                "license": {
+                    "url": "https://www.arcgis.com/sharing/rest/content/items/ca9a1d2e82e845ce9e30c653cae679de/data",
+                    "text": "City of Lincoln Open Data Terms of Use",
+                    "attribution": true,
+                    "attribution name": "City of Lincoln/Lancaster County, NE GIS",
+                    "share-alike": false
+                },
                 "conform": {
                     "format": "geojson",
-                    "number": "SIT_ST_NUM",
+                    "number": "HOUSENO",
+                    "unit": "UNITNO",
                     "street": [
-                        "SIT_ST_DIR",
-                        "SIT_ST_NAME",
-                        "SIT_ST_TYPE"
+                        "STPRE",
+                        "STNAME",
+                        "STTYPE",
+                        "STSUF"
                     ],
-                    "unit": "SIT_APT_NUM"
+                    "city": "CITY",
+                    "region": "STATE",
+                    "postcode": "ZIP"
                 }
             }
         ]
