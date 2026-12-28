@@ -11,6 +11,38 @@
     },
     "schema": 2,
     "layers": {
+        "addresses": [
+            {
+                "name": "county",
+                "data": "https://gis.monroecountyil.gov/arcgis/rest/services/Address_Public/FeatureServer/0",
+                "website": "https://monroecountyil.gov/departments/mapping-and-platting/",
+                "protocol": "ESRI",
+                "license": {
+                    "url": "https://monroecountyil.gov/download/350/gis-mapping-platting/48886/gis-disclaimer",
+                    "attribution": true,
+                    "attribution name": "Monroe County, IL",
+                    "presumed": true
+                },
+                "conform": {
+                    "format": "geojson",
+                    "number": "Add_Number",
+                    "street": [
+                        "St_PreMod",
+                        "St_PreDir",
+                        "St_PreTyp",
+                        "St_Name",
+                        "St_PosTyp",
+                        "St_PosDir"
+                    ],
+                    "unit": [
+                        "Building",
+                        "Unit"
+                    ],
+                    "city": "Post_Comm",
+                    "postcode": "Post_Code"
+                }
+            }
+        ],
         "parcels": [
             {
                 "name": "county",
